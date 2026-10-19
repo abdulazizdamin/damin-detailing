@@ -1,0 +1,500 @@
+/* =========================================================
+   Damin Detailing — interactions
+   ========================================================= */
+(() => {
+  'use strict';
+
+  const WA_NUMBER = '33666168939';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+
+  /* ---------------- i18n ----------------
+     Le français est écrit directement dans le HTML.
+     Le dictionnaire ci-dessous contient l'anglais. */
+  const EN = {
+    skip: 'Skip to content',
+    'nav.formulas': 'Packages', 'nav.process': 'How it works', 'nav.results': 'Before / After',
+    'nav.area': 'Area', 'nav.faq': 'FAQ', 'nav.book': 'Book now', 'nav.open': 'Open menu',
+    'hero.badge': 'Available 7 days a week · At your door',
+    'hero.title': 'Meticulous care,<br><em>at your door.</em>',
+    'hero.lead': 'Mobile car detailing across the Pays de Gex and the Lake Geneva region. Interior, exterior or both: your car gets its shine back, without you having to go anywhere.',
+    'hero.cta': 'Book on WhatsApp', 'hero.cta2': 'See packages', 'hero.from': 'Packages from',
+    'hero.alt': 'Freshly detailed midnight-blue saloon with a glossy finish under soft light',
+    'trust.1t': 'I come to you', 'trust.1d': 'Right at your home',
+    'trust.2t': '7 days a week', 'trust.2d': 'Sunday: exterior package only',
+    'trust.3t': 'Zero runoff', 'trust.3d': 'No water running at your home',
+    'trust.4t': 'France & Switzerland', 'trust.4d': 'Pays de Gex · Lake Geneva',
+    'f.eyebrow': 'Packages',
+    'f.title': 'Three packages,<br><em>one standard of care.</em>',
+    'f.lead': 'Clear pricing, identical in euros and Swiss francs. The final price depends on the size and condition of the vehicle and is always confirmed before the appointment.',
+    'f.from': 'From', 'f.fromLower': 'from', 'f.choose': 'Choose this package',
+    'f.int.tag': 'Interior', 'f.int.name': 'Interior Package', 'f.int.time': '3 to 5 hours',
+    'f.int.alt': 'Spotless quilted black leather cabin seen through the open driver door',
+    'f.int.1': 'Full vacuuming',
+    'f.int.2': 'Seats and carpets cleaned according to material (fabric, leather, alcantara)',
+    'f.int.3': 'Detailed surfaces and plastics',
+    'f.int.4': 'Streak-free interior windows',
+    'f.int.5': 'Satin finish with UV protection',
+    'f.ext.tag': 'Exterior', 'f.ext.name': 'Exterior Package', 'f.ext.time': '1 to 2 hours',
+    'f.ext.alt': 'Close-up of the wheel and glossy black bodywork of a saloon in front of a house',
+    'f.ext.1': 'Full bodywork cleaning', 'f.ext.2': 'Windows and mirrors', 'f.ext.3': 'Wheels',
+    'f.ext.4': 'Door seals, sills and jambs', 'f.ext.5': 'High-gloss protective finish',
+    'f.ext.sunday': 'Also available on Sundays',
+    'f.full.tag': 'Best value', 'f.full.name': 'Complete Package', 'f.full.time': '4 to 7 hours',
+    'f.full.alt': 'Black saloon with doors and boot open during a full detail in front of a house',
+    'f.full.save': 'Save €20',
+    'f.full.1': '<strong>The full Interior Package</strong>: vacuuming, seats, plastics, windows, UV protection',
+    'f.full.2': '<strong>The full Exterior Package</strong>: bodywork, windows, wheels, seals and sills, high-gloss finish',
+    'f.full.3': 'A spotless car, inside and out, in a single visit',
+    'p.eyebrow': 'How it works',
+    'p.title': 'Easy for you,<br><em>meticulous for your car.</em>',
+    'p.1t': 'You book', 'p.1d': 'Choose your package and send your request on WhatsApp. I quickly confirm the time slot and price.',
+    'p.2t': 'I come to you', 'p.2d': 'Right at your home, with all the equipment and products suited to each material.',
+    'p.3t': 'You get back a spotless car', 'p.3d': 'Every detail is checked before I hand back your keys. You didn’t have to do a thing.',
+    'p.prep': 'What you need to provide',
+    'p.prep1': '<strong>A power outlet</strong> within reach of the vehicle',
+    'p.prep2': '<strong>Covered parking or shelter</strong> if it rains',
+    'p.prep3': '<strong>On Sundays</strong>: exterior package only (noise restrictions)',
+    'ba.eyebrow': 'Before / After',
+    'ba.title': 'The difference,<br><em>in one swipe.</em>',
+    'ba.lead': 'Drag the slider to compare. Real results on real customers’ cars.',
+    'ba.t1': 'Interior', 'ba.t2': 'Exterior', 'ba.t3': 'Wheels',
+    'ba.before': 'Before', 'ba.after': 'After',
+    'ba.phBefore': '“Before” photo coming soon', 'ba.phAfter': '“After” photo coming soon',
+    'ba.aria': 'Compare before and after',
+    'z.eyebrow': 'Service area',
+    'z.title': 'On both sides<br><em>of the border.</em>',
+    'z.lead': 'I cover the whole Pays de Gex and the Lake Geneva region, in France and in Switzerland.',
+    'z.fr': 'Pays de Gex', 'z.ch': 'Lake Geneva region',
+    'z.note': 'Your town isn’t listed? <a href="#reserver">Message me</a> and I’ll confirm whether I can come.',
+    'z.mapTitle': 'Service area map: Pays de Gex and Lake Geneva region',
+    'r.eyebrow': 'Customer reviews',
+    'r.title': 'Your feedback,<br><em>my best showcase.</em>',
+    'r.emptyT': 'The first reviews are on their way.',
+    'r.emptyD': 'Damin Detailing is just getting started: have you booked with me? Your feedback means a lot and helps other drivers in the Pays de Gex and Geneva discover the service.',
+    'r.cta': 'Share my review',
+    'q.eyebrow': 'FAQ',
+    'q.title': 'Everything you need<br><em>to know first.</em>',
+    'q.lead': 'Another question? <a href="https://wa.me/33666168939" target="_blank" rel="noopener">Message me on WhatsApp</a>.',
+    'q.1q': 'What do I need to provide?',
+    'q.1a': 'Just access to a power outlet near the vehicle. If it rains, covered parking or a shelter is also needed so I can work properly.',
+    'q.8q': 'Will the wash make a mess of my driveway?',
+    'q.8a': 'No. The exterior wash is rinseless: no pressure washer, no water running across your property. No dirty water or product is left on your driveway or in the drains: I leave without a trace.',
+    'q.2q': 'How long does it take?',
+    'q.2a': 'Allow 3 to 5 hours for the Interior Package, 1 to 2 hours for the Exterior Package and 4 to 7 hours for the Complete Package, depending on the size and condition of the vehicle.',
+    'q.3q': 'Do you work at weekends?',
+    'q.3a': 'Yes, I work 7 days a week. On Sundays only the Exterior Package is available, in line with the noise regulations that apply on that day.',
+    'q.4q': 'Why “from” prices?',
+    'q.4a': 'The final price depends on the size of the vehicle and its condition (heavy soiling, amount of pet hair…). It is always confirmed before the appointment: no surprises.',
+    'q.5q': 'Can I pay in euros or Swiss francs?',
+    'q.5a': 'Yes. Prices are the same in euros and Swiss francs, whether you are on the French or the Swiss side.',
+    'q.6q': 'Where exactly do you operate?',
+    'q.6a': 'Throughout the Pays de Gex (Gex, Divonne, Ferney-Voltaire, Saint-Genis-Pouilly…) and the Lake Geneva region (Geneva, Versoix, Nyon…). If your town isn’t listed, get in touch.',
+    'q.7q': 'How do I book?',
+    'q.7a': 'Fill in the form below: it automatically prepares your WhatsApp message. Just send it and I’ll reply to confirm the time slot.',
+    'b.eyebrow': 'Booking',
+    'b.title': 'Ready for a<br><em>spotless car?</em>',
+    'b.lead': 'Fill in a few fields: your request opens in WhatsApp, ready to send. Nothing is sent without your approval.',
+    'b.f1': '7 days a week — Sunday: exterior package only', 'b.f2': 'Pays de Gex & Lake Geneva region',
+    'b.plan': 'Package', 'b.errPlan': 'Please choose a package.',
+    'b.name': 'Your first name', 'b.car': 'Vehicle (make, model)', 'b.carPh': 'e.g. Peugeot 3008',
+    'b.city': 'Town', 'b.errCity': 'Please enter your town so I can check travel.',
+    'b.date': 'Preferred date', 'b.errSunday': 'On Sundays only the Exterior Package is available (noise restrictions).',
+    'b.slot': 'Time slot', 'b.slotFlex': 'Flexible', 'b.slotAm': 'Morning', 'b.slotPm': 'Afternoon',
+    'b.msg': 'Details', 'b.optional': '(optional)', 'b.msgPh': 'Pet hair, specific stains, access…',
+    'b.submit': 'Send my request on WhatsApp',
+    'b.help': 'WhatsApp opens with your pre-filled message. You can review it before sending.',
+    'ft.tag': 'Mobile car detailing in the Pays de Gex and the Lake Geneva region.',
+    'ft.nav': 'Navigation', 'ft.navAria': 'Footer links', 'ft.contact': 'Contact',
+    'ft.hours': 'Every day · Sunday: exterior package only', 'ft.top': 'Back to top ↑',
+    'wa.aria': 'Message on WhatsApp',
+    'proto.open': 'See the detailed process', 'proto.close': 'Close',
+    'proto.eyebrow': 'Detailed process', 'proto.book': 'Book this package',
+    'legal.link': 'Legal notice', 'legal.title': 'Legal notice', 'legal.updated': 'Last updated: October 2026',
+    'legal.h1': 'Website publisher',
+    'legal.p1': 'The website damindetailing.com is published by <strong>Damin Detailing</strong>, a sole proprietorship (French micro-entreprise) run by <span class="todo">[First name LAST NAME]</span>.',
+    'legal.l1': '<strong>Address:</strong> <span class="todo">[Full postal address]</span>',
+    'legal.l2': '<strong>SIRET:</strong> <span class="todo">[SIRET number]</span> — registered with the French National Business Register (RNE)',
+    'legal.l3': '<strong>VAT:</strong> VAT not applicable, article 293 B of the French General Tax Code',
+    'legal.l4': '<strong>Phone / WhatsApp:</strong> <a href="https://wa.me/33666168939" target="_blank" rel="noopener">+33 6 66 16 89 39</a>',
+    'legal.l5': '<strong>Email:</strong> <span class="todo">[email address]</span>',
+    'legal.l6': '<strong>Publication director:</strong> <span class="todo">[First name LAST NAME]</span>',
+    'legal.h2': 'Hosting',
+    'legal.p2': 'The website is hosted by <strong>GitHub, Inc.</strong> (GitHub Pages service), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States — <a href="https://github.com" target="_blank" rel="noopener">github.com</a>.',
+    'legal.h3': 'Services and prices',
+    'legal.p3': 'Services are carried out at the customer’s home, in the Pays de Gex and the Lake Geneva region. Prices are shown in euros and Swiss francs as “from” prices: the final price depends on the size and condition of the vehicle and is always confirmed to the customer before the appointment. VAT not applicable, article 293 B of the French General Tax Code.',
+    'legal.h4': 'Consumer mediation',
+    'legal.p4': 'In accordance with articles L.612-1 et seq. of the French Consumer Code, if a dispute cannot be settled amicably, consumer customers may use the following consumer mediator free of charge: <span class="todo">[Mediator name, address, website]</span>. Before contacting the mediator, the customer must first send a written complaint to Damin Detailing.',
+    'legal.h5': 'Personal data',
+    'legal.p5': 'This website does not collect or store any personal data on its servers. The booking form does not send anything by itself: it prepares a message that you choose whether or not to send via WhatsApp (a service provided by WhatsApp Ireland Ltd., Meta group).',
+    'legal.p6': 'The information you send this way (first name, vehicle, town, preferred date, details) is used solely to respond to your request, organise the service and provide customer follow-up. It is never sold or passed on. It is kept for the duration of the business relationship, then for no more than 3 years after the last contact, unless a longer retention period is required by law (invoices in particular).',
+    'legal.p7': 'Under the General Data Protection Regulation (GDPR) and, for customers living in Switzerland, the Swiss Federal Act on Data Protection (nFADP), you have the right to access, rectify, erase, object to and restrict the processing of your data. To exercise these rights, contact Damin Detailing via WhatsApp or by email at <span class="todo">[email address]</span>. You may also lodge a complaint with the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) or, in Switzerland, with the Federal Data Protection and Information Commissioner (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>).',
+    'legal.h6': 'Cookies and third-party services',
+    'legal.p8': 'This website uses no advertising cookies and no audience measurement tools. Only your language preference (French / English) is stored in your browser so you don’t have to choose it on every visit: this technical storage does not require consent.',
+    'legal.p9': 'To display the website, some content is loaded from third-party services, which may receive your IP address: the fonts (Google Fonts, Google Ireland Ltd.) and the service area map (OpenStreetMap).',
+    'legal.h7': 'Intellectual property',
+    'legal.p10': 'All elements of this website (logo, text, photographs, layout) are the property of Damin Detailing or used with permission. Any full or partial reproduction or reuse without prior written permission is prohibited.',
+    'legal.h8': 'Liability',
+    'legal.p11': 'The information on this website is provided for information purposes only and may be changed at any time. Damin Detailing cannot be held responsible for the content of external websites linked from this site.',
+    'legal.h9': 'Applicable law',
+    'legal.p12': 'This legal notice is governed by French law. In the event of a dispute, and failing an amicable or mediated resolution, the competent French courts shall have jurisdiction, subject to mandatory consumer protection rules.',
+    'proto.int.lead': 'A deep-cleaned cabin, material by material, right into every corner.',
+    'proto.int.1t': 'A full vacuum before any cleaning.',
+    'proto.int.1d': 'Seats, mats, carpets, boot: ground-in dirt is loosened first, then fully vacuumed. A dust-free cabin is the foundation of a successful clean.',
+    'proto.int.2t': 'The right product for every material.',
+    'proto.int.2d': 'Fabric, leather, alcantara, plastics: each surface is cleaned with the product that suits it, for a deep result without damaging or discolouring the materials.',
+    'proto.int.3t': 'Detail right into the corners.',
+    'proto.int.3d': 'Air vents, seams, buttons, console edges: the areas where dust builds up are worked with a brush, where a simple cloth can’t reach.',
+    'proto.int.4t': 'Dedicated microfibres for every surface.',
+    'proto.int.4d': 'A microfibre suited to each use, so dirt is never transferred from one area to another, and interior windows are left crisp and streak-free.',
+    'proto.int.5t': 'A finish that protects.',
+    'proto.int.5d': 'The cabin is finished with a satin UV-protective dressing: a clean, natural, non-greasy look that helps protect surfaces from the sun.',
+    'proto.full.lead': 'Both processes combined in a single visit: your car spotless, inside and out.',
+    'proto.ext.lead': 'A method designed to protect your paint, from the first touch to the final finish.',
+    'proto.ext.1t': 'A rinseless wash, designed to protect your paint.',
+    'proto.ext.1d': 'Products that encapsulate dirt and lift it gently, with no dry rubbing. No pressure washer, no water running across your property.',
+    'proto.ext.2t': 'Premium microfibres, replaced without compromise.',
+    'proto.ext.2d': 'Seamless microfibres, one per area, washed to a strict protocol. That’s the difference between a clean car and preserved paintwork.',
+    'proto.ext.3t': 'Professional products suited to every surface.',
+    'proto.ext.3d': 'Recognised professional brands, chosen for their effectiveness and gentleness, all diluted in demineralised water for a crisp, streak-free finish.',
+    'proto.ext.4t': 'A finish that protects.',
+    'proto.ext.4d': 'Every exterior ends with a sealant that revives the gloss, makes water bead and helps the car stay clean for longer.',
+    'proto.ext.5t': 'Zero runoff, 100% at your home.',
+    'proto.ext.5d': 'No dirty water or product left on your driveway or in the drains. The service comes to you and leaves without a trace.'
+  };
+
+  const META = {
+    fr: {
+      title: 'Damin Detailing — Detailing automobile à domicile · Pays de Gex & Genève',
+      desc: 'Detailing automobile à domicile dans le Pays de Gex et le bassin lémanique. Formules intérieur, extérieur et complète. Réservation rapide sur WhatsApp, 7j/7.'
+    },
+    en: {
+      title: 'Damin Detailing — Mobile car detailing · Pays de Gex & Geneva',
+      desc: 'Mobile car detailing in the Pays de Gex and the Lake Geneva region. Interior, exterior and complete packages. Quick booking on WhatsApp, 7 days a week.'
+    }
+  };
+
+  const PLAN_NAMES = {
+    fr: { interieur: 'Formule Intérieur (dès 140 € / CHF)', exterieur: 'Formule Extérieur (dès 60 € / CHF)', complete: 'Formule Complète (dès 180 € / CHF)' },
+    en: { interieur: 'Interior Package (from €140 / CHF 140)', exterieur: 'Exterior Package (from €60 / CHF 60)', complete: 'Complete Package (from €180 / CHF 180)' }
+  };
+
+  const WA_TEXT = {
+    fr: {
+      hello: 'Bonjour Damin Detailing, je souhaite des informations sur vos formules.',
+      review: 'Bonjour Damin Detailing, voici mon avis sur votre prestation : ',
+      intro: 'Bonjour Damin Detailing, je souhaite réserver :',
+      plan: 'Formule', car: 'Véhicule', city: 'Commune', date: 'Date souhaitée', slot: 'Créneau', name: 'Nom', msg: 'Précisions',
+      slots: { flex: 'Flexible', am: 'Matin', pm: 'Après-midi' }
+    },
+    en: {
+      hello: 'Hello Damin Detailing, I would like some information about your packages.',
+      review: 'Hello Damin Detailing, here is my review of your service: ',
+      intro: 'Hello Damin Detailing, I would like to book:',
+      plan: 'Package', car: 'Vehicle', city: 'Town', date: 'Preferred date', slot: 'Time slot', name: 'Name', msg: 'Details',
+      slots: { flex: 'Flexible', am: 'Morning', pm: 'Afternoon' }
+    }
+  };
+
+  let lang = 'fr';
+  const fr = new Map(); // élément -> { prop: valeur FR }
+
+  const I18N_BINDINGS = [
+    ['data-i18n', 'textContent'],
+    ['data-i18n-html', 'innerHTML'],
+    ['data-i18n-alt', 'alt'],
+    ['data-i18n-ph', 'placeholder'],
+    ['data-i18n-title', 'title'],
+    ['data-i18n-aria', 'aria-label']
+  ];
+
+  function snapshotFrench() {
+    I18N_BINDINGS.forEach(([attr, prop]) => {
+      $$(`[${attr}]`).forEach(el => {
+        const store = fr.get(el) || {};
+        store[prop] = prop === 'aria-label' ? el.getAttribute('aria-label') : el[prop];
+        fr.set(el, store);
+      });
+    });
+  }
+
+  function applyLang(next) {
+    lang = next === 'en' ? 'en' : 'fr';
+    I18N_BINDINGS.forEach(([attr, prop]) => {
+      $$(`[${attr}]`).forEach(el => {
+        const key = el.getAttribute(attr);
+        const value = lang === 'en' ? EN[key] : (fr.get(el) || {})[prop];
+        if (value == null) return;
+        if (prop === 'aria-label') el.setAttribute('aria-label', value);
+        else el[prop] = value;
+      });
+    });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    const desc = $('meta[name="description"]');
+    if (desc) desc.setAttribute('content', META[lang].desc);
+    $$('.lang__btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    updateWaLinks();
+    try { localStorage.setItem('damin-lang', lang); } catch (e) { /* stockage indisponible */ }
+  }
+
+  function initialLang() {
+    try {
+      const saved = localStorage.getItem('damin-lang');
+      if (saved === 'fr' || saved === 'en') return saved;
+    } catch (e) { /* ignore */ }
+    const nav = (navigator.language || 'fr').toLowerCase();
+    return nav.startsWith('en') ? 'en' : 'fr';
+  }
+
+  const waUrl = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+  function updateWaLinks() {
+    $$('[data-wa]').forEach(a => { a.href = waUrl(WA_TEXT[lang][a.dataset.wa]); });
+  }
+
+  /* ---------------- Navigation ---------------- */
+  function initNav() {
+    const header = $('.nav');
+    const toggle = $('.nav__toggle');
+    const links = $('#nav-links');
+
+    const setOpen = open => {
+      toggle.setAttribute('aria-expanded', String(open));
+      links.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-label', open ? (lang === 'en' ? 'Close menu' : 'Fermer le menu') : (lang === 'en' ? 'Open menu' : 'Ouvrir le menu'));
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    links.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && links.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+    });
+    document.addEventListener('click', e => {
+      if (links.classList.contains('is-open') && !e.target.closest('.nav__inner')) setOpen(false);
+    });
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { header.classList.toggle('is-scrolled', window.scrollY > 24); ticking = false; });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Lien actif selon la section visible
+    const map = new Map($$('.nav__links a').map(a => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        map.forEach(a => a.classList.remove('is-active'));
+        const a = map.get(entry.target.id);
+        if (a) a.classList.add('is-active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  }
+
+  /* ---------------- Apparition au scroll ---------------- */
+  function initReveal() {
+    const items = $$('.reveal');
+    if (reduceMotion || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('is-visible')); return; }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    items.forEach(el => io.observe(el));
+  }
+
+  /* ---------------- Avant / Après ---------------- */
+  function initBeforeAfter() {
+    $$('.ba').forEach(ba => {
+      const range = $('.ba__range', ba);
+      const set = v => ba.style.setProperty('--pos', `${v}%`);
+      range.addEventListener('input', () => set(range.value));
+      set(range.value);
+    });
+
+    const tabs = $$('.ba-tab');
+    const select = tab => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        let n = null;
+        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') n = 0;
+        if (e.key === 'End') n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); select(tabs[n]); tabs[n].focus(); }
+      });
+    });
+  }
+
+  /* ---------------- Formulaire de réservation ---------------- */
+  function initBooking() {
+    const form = $('#booking-form');
+    const date = $('#f-date');
+    const city = $('#f-city');
+    const errPlan = $('#err-plan');
+    const errCity = $('#err-city');
+    const errDate = $('#err-date');
+
+    // Date minimale = aujourd'hui
+    const today = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    date.min = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+    // Les boutons « Choisir cette formule » présélectionnent la formule
+    $$('[data-plan]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const radio = form.querySelector(`input[name="plan"][value="${btn.dataset.plan}"]`);
+        if (radio) { radio.checked = true; errPlan.hidden = true; checkSunday(); }
+      });
+    });
+
+    const selectedPlan = () => (form.querySelector('input[name="plan"]:checked') || {}).value;
+    const isSunday = () => {
+      if (!date.value) return false;
+      const [y, m, d] = date.value.split('-').map(Number);
+      return new Date(y, m - 1, d).getDay() === 0;
+    };
+    function checkSunday() {
+      const bad = isSunday() && selectedPlan() && selectedPlan() !== 'exterieur';
+      errDate.hidden = !bad;
+      date.setAttribute('aria-invalid', String(!!bad));
+      return !bad;
+    }
+
+    date.addEventListener('change', checkSunday);
+    form.addEventListener('change', e => {
+      if (e.target.name === 'plan') { errPlan.hidden = true; checkSunday(); }
+    });
+    city.addEventListener('blur', () => {
+      if (city.value.trim()) { errCity.hidden = true; city.removeAttribute('aria-invalid'); }
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const plan = selectedPlan();
+      let firstInvalid = null;
+
+      errPlan.hidden = !!plan;
+      if (!plan) firstInvalid = firstInvalid || form.querySelector('input[name="plan"]');
+
+      const hasCity = !!city.value.trim();
+      errCity.hidden = hasCity;
+      city.setAttribute('aria-invalid', String(!hasCity));
+      if (!hasCity) firstInvalid = firstInvalid || city;
+
+      if (!checkSunday()) firstInvalid = firstInvalid || date;
+
+      if (firstInvalid) { firstInvalid.focus(); return; }
+
+      const t = WA_TEXT[lang];
+      const v = name => (form.elements[name].value || '').trim();
+      let dateTxt = '';
+      if (v('date')) {
+        const [y, m, d] = v('date').split('-').map(Number);
+        dateTxt = new Date(y, m - 1, d).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      }
+      const lines = [
+        t.intro,
+        `• ${t.plan} : ${PLAN_NAMES[lang][plan]}`,
+        v('car') && `• ${t.car} : ${v('car')}`,
+        `• ${t.city} : ${v('city')}`,
+        dateTxt && `• ${t.date} : ${dateTxt}`,
+        `• ${t.slot} : ${t.slots[v('slot')]}`,
+        v('name') && `• ${t.name} : ${v('name')}`,
+        v('msg') && `• ${t.msg} : ${v('msg')}`
+      ].filter(Boolean);
+      const text = lang === 'en' ? lines.join('\n').replace(/ : /g, ': ') : lines.join('\n');
+      window.open(waUrl(text), '_blank', 'noopener');
+    });
+  }
+
+  /* ---------------- Protocoles détaillés (pop-up) ---------------- */
+  function initProtocols() {
+    const root = document.documentElement;
+
+    $$('[data-proto]').forEach(btn => {
+      const dialog = document.getElementById(btn.dataset.proto);
+      if (!dialog || typeof dialog.showModal !== 'function') { btn.hidden = true; return; }
+      btn.addEventListener('click', () => {
+        dialog.showModal();
+        root.classList.add('modal-open');
+        $('.modal__body', dialog).scrollTop = 0;
+      });
+    });
+
+    $$('dialog.modal').forEach(dialog => {
+      dialog.addEventListener('close', () => root.classList.remove('modal-open'));
+      // Fermeture : bouton ×, ou clic sur le fond assombri
+      dialog.addEventListener('click', e => {
+        if (e.target.closest('[data-close]') || e.target === dialog) dialog.close();
+      });
+      // « Réserver cette formule » : fermer puis aller au formulaire (formule déjà cochée)
+      $$('[data-modal-book]', dialog).forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          dialog.close();
+          const book = $('#reserver');
+          book.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+          const radio = $(`input[name="plan"][value="${link.dataset.plan}"]`);
+          if (radio) radio.focus({ preventScroll: true });
+        });
+      });
+    });
+  }
+
+  /* ---------------- Bouton WhatsApp flottant ---------------- */
+  function initFloat() {
+    const btn = $('.wa-float');
+    const book = $('#reserver');
+    const hero = $('.hero');
+    if (!btn || !('IntersectionObserver' in window)) return;
+    const state = { hero: true, book: false };
+    const update = () => btn.classList.toggle('is-hidden', state.hero || state.book);
+    new IntersectionObserver(([e]) => { state.hero = e.isIntersecting; update(); }, { threshold: .35 }).observe(hero);
+    new IntersectionObserver(([e]) => { state.book = e.isIntersecting; update(); }, { threshold: .15 }).observe(book);
+  }
+
+  /* La formule complète recopie les étapes des protocoles intérieur et extérieur
+     (avant la mémorisation des textes FR, pour que la traduction s'applique aux copies). */
+  function buildProtocolIncludes() {
+    $$('[data-proto-include]').forEach(slot => {
+      const list = $(`#${slot.dataset.protoInclude} .proto`);
+      if (!list) return;
+      const copy = list.cloneNode(true);
+      copy.querySelectorAll('h3').forEach(h => {
+        const h4 = document.createElement('h4');
+        Array.from(h.attributes).forEach(a => h4.setAttribute(a.name, a.value));
+        h4.innerHTML = h.innerHTML;
+        h.replaceWith(h4);
+      });
+      slot.replaceWith(copy);
+    });
+  }
+
+  /* ---------------- Init ---------------- */
+  buildProtocolIncludes();
+  snapshotFrench();
+  $$('.lang__btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  applyLang(initialLang());
+  initNav();
+  initReveal();
+  initBeforeAfter();
+  initBooking();
+  initProtocols();
+  initFloat();
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
