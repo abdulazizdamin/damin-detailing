@@ -262,6 +262,7 @@
             </div>
           </article>
         </div>
+        <div class="plans__dots" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -363,15 +364,16 @@
             <div>
               <h3 class="zone__h"><span class="flag" aria-hidden="true">FR</span><span data-i18n="z.fr">Pays de Gex</span></h3>
               <ul class="chips" role="list">
-                <li>Gex</li><li>Échenevex</li><li>Crozet</li><li>Chevry</li><li>Sauverny</li><li>Divonne-les-Bains</li><li>Ferney-Voltaire</li><li>Saint-Genis-Pouilly</li>
-                <li>Prévessin-Moëns</li><li>Ornex</li><li>Cessy</li><li>Thoiry</li><li>Versonnex</li><li>Ségny</li>
+                <li>Gex</li><li>Échenevex</li><li>Crozet</li><li>Chevry</li><li>Sauverny</li><li>Vesancy</li><li>Grilly</li><li>Divonne-les-Bains</li><li>Ferney-Voltaire</li><li>Saint-Genis-Pouilly</li>
+                <li>Prévessin-Moëns</li><li>Ornex</li><li>Cessy</li><li>Thoiry</li><li>Sergy</li><li>Versonnex</li><li>Ségny</li>
               </ul>
             </div>
             <div>
               <h3 class="zone__h"><span class="flag" aria-hidden="true">CH</span><span data-i18n="z.ch">Bassin lémanique</span></h3>
               <ul class="chips" role="list">
-                <li>Genève</li><li>Meyrin</li><li>Le Grand-Saconnex</li><li>Vernier</li><li>Versoix</li>
-                <li>Coppet</li><li>Nyon</li><li>Gland</li>
+                <li>Genève</li><li>Meyrin</li><li>Le Grand-Saconnex</li><li>Vernier</li><li>Pregny-Chambésy</li><li>Bellevue</li>
+                <li>Genthod</li><li>Collex-Bossy</li><li>Versoix</li><li>Mies</li><li>Tannay</li><li>Coppet</li><li>Commugny</li>
+                <li>Founex</li><li>Chavannes-des-Bois</li><li>Chavannes-de-Bogis</li><li>Bogis-Bossey</li>
               </ul>
             </div>
           </div>
@@ -379,9 +381,9 @@
         </div>
 
         <div class="zone__map reveal">
-          <iframe title="Carte de la zone d'intervention : Pays de Gex et bassin lémanique" data-i18n-title="z.mapTitle"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=5.90%2C46.15%2C6.35%2C46.46&amp;layer=mapnik"
-                  loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <!-- Carte Leaflet (assets/vendor/leaflet) + contours officiels des communes (assets/data/zone.json) -->
+          <div id="zone-map" class="zone__canvas" role="region" aria-label="Carte de la zone d'intervention : Pays de Gex et bassin lémanique" data-i18n-aria="z.mapTitle"></div>
+          <p class="zone__legend"><span class="zone__swatch" aria-hidden="true"></span><span data-i18n="z.legend">Communes desservies</span></p>
         </div>
       </div>
     </section>
@@ -466,7 +468,7 @@
           </details>
           <details class="qa">
             <summary><span data-i18n="q.6q">Où intervenez-vous exactement ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p data-i18n="q.6a">Dans tout le Pays de Gex (Gex, Divonne, Ferney-Voltaire, Saint-Genis-Pouilly…) et le bassin lémanique (Genève, Versoix, Nyon…). Si votre commune n'est pas listée, contactez-moi.</p>
+            <p data-i18n="q.6a">Dans tout le Pays de Gex (Gex, Divonne, Ferney-Voltaire, Saint-Genis-Pouilly…) et le bassin lémanique (Genève, Versoix, Coppet, Founex…). Si votre commune n'est pas listée, contactez-moi.</p>
           </details>
           <details class="qa">
             <summary><span data-i18n="q.7q">Comment réserver ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -512,10 +514,11 @@
             <label for="f-city" class="form__label"><span data-i18n="b.city">Commune</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-city" name="city" type="text" list="communes" autocomplete="address-level2" required aria-describedby="err-city">
             <datalist id="communes">
-              <option value="Gex"><option value="Échenevex"><option value="Crozet"><option value="Chevry"><option value="Sauverny"><option value="Divonne-les-Bains"><option value="Ferney-Voltaire"><option value="Saint-Genis-Pouilly">
-              <option value="Prévessin-Moëns"><option value="Ornex"><option value="Cessy"><option value="Thoiry"><option value="Versonnex"><option value="Ségny">
-              <option value="Genève"><option value="Meyrin"><option value="Le Grand-Saconnex"><option value="Vernier"><option value="Versoix">
-              <option value="Coppet"><option value="Nyon"><option value="Gland">
+              <option value="Gex"><option value="Échenevex"><option value="Crozet"><option value="Chevry"><option value="Sauverny"><option value="Vesancy"><option value="Grilly"><option value="Divonne-les-Bains"><option value="Ferney-Voltaire"><option value="Saint-Genis-Pouilly">
+              <option value="Prévessin-Moëns"><option value="Ornex"><option value="Cessy"><option value="Thoiry"><option value="Sergy"><option value="Versonnex"><option value="Ségny">
+              <option value="Genève"><option value="Meyrin"><option value="Le Grand-Saconnex"><option value="Vernier"><option value="Pregny-Chambésy"><option value="Bellevue">
+              <option value="Genthod"><option value="Collex-Bossy"><option value="Versoix"><option value="Mies"><option value="Tannay"><option value="Coppet"><option value="Commugny">
+              <option value="Founex"><option value="Chavannes-des-Bois"><option value="Chavannes-de-Bogis"><option value="Bogis-Bossey">
             </datalist>
             <p class="form__error" id="err-city" role="alert" hidden data-i18n="b.errCity">Indiquez votre commune pour que je vérifie le déplacement.</p>
           </div>

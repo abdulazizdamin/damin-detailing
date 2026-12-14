@@ -71,6 +71,7 @@
     'z.fr': 'Pays de Gex', 'z.ch': 'Lake Geneva region',
     'z.note': 'Your town isn’t listed? <a href="#reserver">Message me</a> and I’ll confirm whether I can come.',
     'z.mapTitle': 'Service area map: Pays de Gex and Lake Geneva region',
+    'z.legend': 'Towns served',
     'r.eyebrow': 'Customer reviews',
     'r.title': 'Your feedback,<br><em>my best showcase.</em>',
     'r.stars5': '5 out of 5 stars', 'r.google': 'Google review', 'r.oct2026': 'October 2026',
@@ -90,7 +91,7 @@
     'q.5q': 'Can I pay in euros or Swiss francs?',
     'q.5a': 'Yes. Prices are the same in euros and Swiss francs, whether you are on the French or the Swiss side.',
     'q.6q': 'Where exactly do you operate?',
-    'q.6a': 'Throughout the Pays de Gex (Gex, Divonne, Ferney-Voltaire, Saint-Genis-Pouilly…) and the Lake Geneva region (Geneva, Versoix, Nyon…). If your town isn’t listed, get in touch.',
+    'q.6a': 'Throughout the Pays de Gex (Gex, Divonne, Ferney-Voltaire, Saint-Genis-Pouilly…) and the Lake Geneva region (Geneva, Versoix, Coppet, Founex…). If your town isn’t listed, get in touch.',
     'q.7q': 'How do I book?',
     'q.7a': 'Fill in the form below: it automatically prepares your WhatsApp message. Send it with one or two photos of your car, and I’ll reply with the final price and a time slot.',
     'b.eyebrow': 'Booking',
@@ -503,6 +504,134 @@
     new IntersectionObserver(([e]) => { state.book = e.isIntersecting; update(); }, { threshold: .15 }).observe(book);
   }
 
+  /* ---------------- Carrousel des formules (mobile) ---------------- */
+  function initPlansCarousel() {
+    const track = $('.plans');
+    const dotsBox = $('.plans__dots');
+    if (!track || !dotsBox) return;
+    // Ordre visuel (la formule complète passe en premier sur mobile)
+    const cards = () => $$('.plan', track).sort((a, b) => a.offsetLeft - b.offsetLeft);
+    const dots = $$('.plan', track).map(() => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.className = 'plans__dot'; d.tabIndex = -1;
+      dotsBox.appendChild(d);
+      return d;
+    });
+    const update = () => {
+      const list = cards();
+      const x = track.scrollLeft;
+      let idx = 0, best = Infinity;
+      list.forEach((c, i) => {
+        const dist = Math.abs(c.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft) - x);
+        if (dist < best) { best = dist; idx = i; }
+      });
+      if (x + track.clientWidth >= track.scrollWidth - 4) idx = list.length - 1;
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => {
+      const c = cards()[i];
+      track.scrollTo({ left: c.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: 'smooth' });
+    }));
+    let raf = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* ---------------- Carte de la zone : communes surlignées ---------------- */
+  function loadAsset(tag, attrs) {
+    return new Promise((resolve, reject) => {
+      const el = document.createElement(tag);
+      Object.assign(el, attrs);
+      el.onload = resolve; el.onerror = reject;
+      document.head.appendChild(el);
+    });
+  }
+
+  function initZoneMap() {
+    const box = $('#zone-map');
+    if (!box) return;
+    const chips = $$('#zone .chips li');
+    const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    const STYLE = { color: '#8C7851', weight: 1.5, opacity: .9, fillColor: '#C9A962', fillOpacity: .42 };
+    const HOVER = { color: '#0E1C3A', weight: 2.5, fillColor: '#8C7851', fillOpacity: .55 };
+    let started = false;
+
+    const start = async () => {
+      if (started) return; started = true;
+      try {
+        await Promise.all([
+          loadAsset('link', { rel: 'stylesheet', href: 'assets/vendor/leaflet/leaflet.css' }),
+          loadAsset('script', { src: 'assets/vendor/leaflet/leaflet.js' })
+        ]);
+        const data = await fetch('assets/data/zone.json').then(r => r.json());
+        const L = window.L;
+        const touch = window.matchMedia('(pointer: coarse)').matches;
+        const map = L.map(box, {
+          // Sur mobile : vue d'ensemble fixe (pas de piège au défilement), on touche une commune pour son nom
+          scrollWheelZoom: false, dragging: !touch, touchZoom: !touch, doubleClickZoom: !touch,
+          zoomControl: !touch, boxZoom: false, keyboard: false, tap: false, zoomSnap: .25,
+          attributionControl: true
+        });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 16, minZoom: 8,
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        const layers = {};
+        const geo = L.geoJSON(data, {
+          style: () => STYLE,
+          onEachFeature: (f, layer) => {
+            layers[norm(f.properties.name)] = layer;
+            layer.bindTooltip(f.properties.name, { sticky: !touch, direction: 'top', className: 'zone-tip' });
+            layer.on('mouseover', () => highlight(f.properties.name, false));
+            layer.on('mouseout', () => highlight(null));
+            layer.on('click', () => highlight(f.properties.name));
+          }
+        }).addTo(map);
+        const fit = () => map.fitBounds(geo.getBounds(), { padding: [14, 14] });
+        fit();
+        new ResizeObserver(() => { map.invalidateSize(); }).observe(box);
+
+        let current = null;
+        function highlight(name, openTip = true) {
+          if (current) { current.setStyle(STYLE); current.closeTooltip(); }
+          chips.forEach(c => c.classList.toggle('is-active', !!name && norm(c.textContent) === norm(name)));
+          current = name ? layers[norm(name)] : null;
+          if (!current) return;
+          current.setStyle(HOVER); current.bringToFront();
+          if (openTip) current.openTooltip(current.getBounds().getCenter());
+        }
+
+        chips.forEach(chip => {
+          if (!layers[norm(chip.textContent)]) return;
+          chip.classList.add('chip--link');
+          chip.tabIndex = 0;
+          chip.setAttribute('role', 'button');
+          const show = () => highlight(chip.textContent);
+          chip.addEventListener('mouseenter', show);
+          chip.addEventListener('focus', show);
+          chip.addEventListener('mouseleave', () => highlight(null));
+          chip.addEventListener('blur', () => highlight(null));
+          chip.addEventListener('click', () => {
+            highlight(chip.textContent);
+            if (touch) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          chip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+        });
+      } catch (err) {
+        box.classList.add('is-error');
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); }
+      }, { rootMargin: '400px 0px' });
+      io.observe(box);
+    } else start();
+  }
+
   /* La formule complète recopie les étapes des protocoles intérieur et extérieur
      (avant la mémorisation des textes FR, pour que la traduction s'applique aux copies). */
   function buildProtocolIncludes() {
@@ -531,6 +660,8 @@
   initBooking();
   initProtocols();
   initFloat();
+  initPlansCarousel();
+  initZoneMap();
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 })();
