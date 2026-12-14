@@ -33,6 +33,14 @@
     "url": "https://damindetailing.com/",
     "image": "https://damindetailing.com/assets/img/hero-1200.jpg",
     "telephone": "+33666168939",
+    "email": "damindetailing@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "546 Rue François Estier",
+      "postalCode": "01170",
+      "addressLocality": "Échenevex",
+      "addressCountry": "FR"
+    },
     "priceRange": "60–180 € / CHF",
     "areaServed": [
       { "@type": "AdministrativeArea", "name": "Pays de Gex" },
@@ -158,8 +166,8 @@
           <span><strong data-i18n="trust.2t">7 jours sur 7</strong><span data-i18n="trust.2d">Dimanche : formule extérieur uniquement</span></span>
         </li>
         <li class="trust__item">
-          <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-droplet"/></svg></span>
-          <span><strong data-i18n="trust.3t">Zéro rejet</strong><span data-i18n="trust.3d">Pas d'eau qui coule chez vous</span></span>
+          <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+          <span><strong data-i18n="trust.3t">Soin selon la matière</strong><span data-i18n="trust.3d">Tissu, cuir, alcantara</span></span>
         </li>
         <li class="trust__item">
           <span class="trust__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
@@ -305,44 +313,42 @@
           <p class="section__lead" data-i18n="ba.lead">Faites glisser le curseur pour comparer. Des résultats réels, sur des véhicules de clients.</p>
         </header>
 
-        <div class="ba-tabs reveal" role="tablist" aria-label="Exemples avant / après">
-          <button type="button" role="tab" class="ba-tab" aria-selected="true" aria-controls="ba-1" id="ba-tab-1" data-i18n="ba.t1">Intérieur</button>
-          <button type="button" role="tab" class="ba-tab" aria-selected="false" aria-controls="ba-2" id="ba-tab-2" tabindex="-1" data-i18n="ba.t2">Extérieur</button>
-          <button type="button" role="tab" class="ba-tab" aria-selected="false" aria-controls="ba-3" id="ba-tab-3" tabindex="-1" data-i18n="ba.t3">Jantes</button>
-        </div>
-
         <!--
-          ========= POUR AJOUTER TES PHOTOS AVANT / APRÈS =========
-          1. Dépose tes photos dans assets/img/avant-apres/ (format paysage, même cadrage pour avant et après).
-          2. Dans chaque bloc .ba ci-dessous, remplace le <div class="ba__ph">…</div> par :
-               <img src="assets/img/avant-apres/interieur-avant.jpg" alt="…" loading="lazy">   (dans .ba__before)
-               <img src="assets/img/avant-apres/interieur-apres.jpg" alt="…" loading="lazy">   (dans .ba__after)
+          ========= POUR AJOUTER UNE RÉALISATION =========
+          1. Photos carrées, même cadrage avant et après, dans assets/img/avant-apres/
+          2. Copier/coller un bloc <figure class="ba-card">…</figure> ci-dessous et changer
+             les deux images, leurs textes alt et la légende.
         -->
-        <div class="ba-panels reveal">
-          <div class="ba" id="ba-1" role="tabpanel" aria-labelledby="ba-tab-1">
-            <div class="ba__before"><div class="ba__ph ba__ph--before"><span data-i18n="ba.phBefore">Photo « avant » à venir</span></div></div>
-            <div class="ba__after"><div class="ba__ph ba__ph--after"><span data-i18n="ba.phAfter">Photo « après » à venir</span></div></div>
-            <span class="ba__label ba__label--l" data-i18n="ba.before">Avant</span>
-            <span class="ba__label ba__label--r" data-i18n="ba.after">Après</span>
-            <span class="ba__handle" aria-hidden="true"><svg class="icon"><use href="#i-move"/></svg></span>
-            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après" data-i18n-aria="ba.aria">
-          </div>
-          <div class="ba" id="ba-2" role="tabpanel" aria-labelledby="ba-tab-2" hidden>
-            <div class="ba__before"><div class="ba__ph ba__ph--before"><span data-i18n="ba.phBefore">Photo « avant » à venir</span></div></div>
-            <div class="ba__after"><div class="ba__ph ba__ph--after"><span data-i18n="ba.phAfter">Photo « après » à venir</span></div></div>
-            <span class="ba__label ba__label--l" data-i18n="ba.before">Avant</span>
-            <span class="ba__label ba__label--r" data-i18n="ba.after">Après</span>
-            <span class="ba__handle" aria-hidden="true"><svg class="icon"><use href="#i-move"/></svg></span>
-            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après" data-i18n-aria="ba.aria">
-          </div>
-          <div class="ba" id="ba-3" role="tabpanel" aria-labelledby="ba-tab-3" hidden>
-            <div class="ba__before"><div class="ba__ph ba__ph--before"><span data-i18n="ba.phBefore">Photo « avant » à venir</span></div></div>
-            <div class="ba__after"><div class="ba__ph ba__ph--after"><span data-i18n="ba.phAfter">Photo « après » à venir</span></div></div>
-            <span class="ba__label ba__label--l" data-i18n="ba.before">Avant</span>
-            <span class="ba__label ba__label--r" data-i18n="ba.after">Après</span>
-            <span class="ba__handle" aria-hidden="true"><svg class="icon"><use href="#i-move"/></svg></span>
-            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après" data-i18n-aria="ba.aria">
-          </div>
+        <div class="ba-grid reveal">
+          <figure class="ba-card">
+            <div class="ba">
+              <div class="ba__before"><img src="assets/img/avant-apres/porsche911-interieur-avant.jpg" width="720" height="720" loading="lazy" alt="Habitacle de la Porsche 911 Carrera 4S avant le nettoyage" data-i18n-alt="ba.p1before"></div>
+              <div class="ba__after"><img src="assets/img/avant-apres/porsche911-interieur-apres.jpg" width="720" height="720" loading="lazy" alt="Habitacle de la Porsche 911 Carrera 4S après le nettoyage" data-i18n-alt="ba.p1after"></div>
+              <span class="ba__label ba__label--l" data-i18n="ba.before">Avant</span>
+              <span class="ba__label ba__label--r" data-i18n="ba.after">Après</span>
+              <span class="ba__handle" aria-hidden="true"><svg class="icon"><use href="#i-move"/></svg></span>
+              <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : habitacle" data-i18n-aria="ba.aria1">
+            </div>
+            <figcaption class="ba-card__cap">
+              <strong>Porsche 911 Carrera 4S</strong>
+              <span><span data-i18n="ba.cabin">Habitacle</span> · <span data-i18n="f.int.name">Formule Intérieur</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="ba-card">
+            <div class="ba">
+              <div class="ba__before"><img src="assets/img/avant-apres/porsche911-coffre-avant.jpg" width="1200" height="1200" loading="lazy" alt="Coffre avant de la Porsche 911 Carrera 4S avant le nettoyage, moquette couverte de débris" data-i18n-alt="ba.p2before"></div>
+              <div class="ba__after"><img src="assets/img/avant-apres/porsche911-coffre-apres.jpg" width="1200" height="1200" loading="lazy" alt="Coffre avant de la Porsche 911 Carrera 4S après le nettoyage, moquette propre" data-i18n-alt="ba.p2after"></div>
+              <span class="ba__label ba__label--l" data-i18n="ba.before">Avant</span>
+              <span class="ba__label ba__label--r" data-i18n="ba.after">Après</span>
+              <span class="ba__handle" aria-hidden="true"><svg class="icon"><use href="#i-move"/></svg></span>
+              <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : coffre avant" data-i18n-aria="ba.aria2">
+            </div>
+            <figcaption class="ba-card__cap">
+              <strong>Porsche 911 Carrera 4S</strong>
+              <span><span data-i18n="ba.frunk">Coffre avant</span> · <span data-i18n="f.int.name">Formule Intérieur</span></span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -359,7 +365,7 @@
             <div>
               <h3 class="zone__h"><span class="flag" aria-hidden="true">FR</span><span data-i18n="z.fr">Pays de Gex</span></h3>
               <ul class="chips" role="list">
-                <li>Gex</li><li>Divonne-les-Bains</li><li>Ferney-Voltaire</li><li>Saint-Genis-Pouilly</li>
+                <li>Gex</li><li>Échenevex</li><li>Crozet</li><li>Chevry</li><li>Sauverny</li><li>Divonne-les-Bains</li><li>Ferney-Voltaire</li><li>Saint-Genis-Pouilly</li>
                 <li>Prévessin-Moëns</li><li>Ornex</li><li>Cessy</li><li>Thoiry</li><li>Versonnex</li><li>Ségny</li>
               </ul>
             </div>
@@ -391,26 +397,41 @@
         </header>
 
         <!--
-          ========= POUR AJOUTER DES AVIS =========
-          Remplace le bloc .reviews-empty par des cartes comme celle-ci (copier/coller autant que nécessaire) :
-
-          <div class="reviews">
-            <figure class="review">
-              <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
-              <blockquote>« Texte de l'avis du client. »</blockquote>
-              <figcaption><strong>Prénom N.</strong> · Modèle du véhicule · Commune</figcaption>
-            </figure>
-          </div>
+          ========= POUR AJOUTER UN AVIS =========
+          Copier/coller un bloc <figure class="review">…</figure> dans .reviews et changer le texte.
+          Le texte de l'avis reste dans la langue d'origine (pas de data-i18n).
         -->
-        <div class="reviews-empty reveal">
-          <div class="reviews-empty__stars" aria-hidden="true">
-            <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+        <div class="reviews reveal">
+          <figure class="review">
+            <div class="review__top">
+              <div class="review__stars" role="img" aria-label="5 étoiles sur 5" data-i18n-aria="r.stars5">
+                <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              </div>
+              <span class="review__source" data-i18n="r.google">Avis Google</span>
+            </div>
+            <blockquote class="review__text" lang="fr">
+              <p>Excellente prestation de nettoyage intérieur ! Ma voiture est ressortie impeccable, avec un résultat vraiment remarquable. L'intérieur a retrouvé une propreté comme au premier jour, jusque dans les moindres recoins.</p>
+              <p>Le travail est minutieux et soigné, avec du matériel adapté, des produits spécifiques et une attention particulière portée aux détails.</p>
+              <p>Je suis pleinement satisfaite du résultat et recommande Damin Detailing sans hésitation à toute personne souhaitant retrouver un intérieur de voiture parfaitement propre et entretenu 😊🙏🏻</p>
+            </blockquote>
+            <figcaption class="review__author">
+              <span class="review__avatar" aria-hidden="true">C</span>
+              <span>
+                <strong>Carole M.</strong>
+                <span class="review__meta"><span data-i18n="f.int.name">Formule Intérieur</span> · <span data-i18n="r.oct2026">octobre 2026</span></span>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reviews-cta reveal">
+          <p data-i18n="r.ctaText">Vous avez fait appel à Damin Detailing ? Votre avis aide d'autres conducteurs du Pays de Gex et de Genève à me découvrir.</p>
+          <div class="reviews-cta__actions">
+            <a class="btn btn--outline" href="https://g.page/r/CQiye6L499v0EBM/review" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n="r.cta">Laisser un avis sur Google</span>
+            </a>
+            <a class="reviews-cta__link" href="https://g.page/r/CQiye6L499v0EBM" target="_blank" rel="noopener" data-i18n="r.see">Voir les avis sur Google</a>
           </div>
-          <p class="reviews-empty__title" data-i18n="r.emptyT">Les premiers avis arrivent bientôt.</p>
-          <p class="reviews-empty__text" data-i18n="r.emptyD">Damin Detailing démarre : vous avez fait appel à moi ? Votre retour compte énormément et aide d'autres conducteurs du Pays de Gex et de Genève à me découvrir.</p>
-          <a class="btn btn--outline" href="https://wa.me/33666168939" target="_blank" rel="noopener" data-wa="review">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="r.cta">Partager mon avis</span>
-          </a>
         </div>
       </div>
     </section>
@@ -428,10 +449,6 @@
           <details class="qa">
             <summary><span data-i18n="q.1q">Que dois-je prévoir pour l'intervention ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
             <p data-i18n="q.1a">Simplement un accès à une prise électrique à proximité du véhicule. En cas de pluie, il faut également un parking couvert ou un abri pour que je puisse travailler dans de bonnes conditions.</p>
-          </details>
-          <details class="qa">
-            <summary><span data-i18n="q.8q">Le lavage va-t-il salir mon allée ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p data-i18n="q.8a">Non. Le lavage extérieur se fait sans rinçage : pas de jet haute pression, pas d'eau qui coule chez vous. Aucune eau sale ni aucun produit n'est laissé dans l'allée ou dans les égouts : je repars sans laisser de trace.</p>
           </details>
           <details class="qa">
             <summary><span data-i18n="q.2q">Combien de temps dure une prestation ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -455,7 +472,7 @@
           </details>
           <details class="qa">
             <summary><span data-i18n="q.7q">Comment réserver ?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p data-i18n="q.7a">Remplissez le formulaire ci-dessous : il prépare automatiquement votre message WhatsApp. Il ne vous reste qu'à l'envoyer, et je vous réponds pour confirmer le créneau.</p>
+            <p data-i18n="q.7a">Remplissez le formulaire ci-dessous : il prépare automatiquement votre message WhatsApp. Envoyez-le avec une ou deux photos de votre véhicule, et je vous réponds avec le prix final et un créneau.</p>
           </details>
         </div>
       </div>
@@ -493,27 +510,50 @@
             <p class="form__error" id="err-plan" role="alert" hidden data-i18n="b.errPlan">Choisissez une formule.</p>
           </fieldset>
 
-          <div class="form__row">
-            <div class="field">
-              <label for="f-name" class="form__label" data-i18n="b.name">Votre prénom</label>
-              <input id="f-name" name="name" type="text" autocomplete="given-name">
-            </div>
-            <div class="field">
-              <label for="f-car" class="form__label" data-i18n="b.car">Véhicule (marque, modèle)</label>
-              <input id="f-car" name="car" type="text" autocomplete="off" placeholder="Ex. Peugeot 3008" data-i18n-ph="b.carPh">
-            </div>
-          </div>
-
           <div class="field">
             <label for="f-city" class="form__label"><span data-i18n="b.city">Commune</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-city" name="city" type="text" list="communes" autocomplete="address-level2" required aria-describedby="err-city">
             <datalist id="communes">
-              <option value="Gex"><option value="Divonne-les-Bains"><option value="Ferney-Voltaire"><option value="Saint-Genis-Pouilly">
+              <option value="Gex"><option value="Échenevex"><option value="Crozet"><option value="Chevry"><option value="Sauverny"><option value="Divonne-les-Bains"><option value="Ferney-Voltaire"><option value="Saint-Genis-Pouilly">
               <option value="Prévessin-Moëns"><option value="Ornex"><option value="Cessy"><option value="Thoiry"><option value="Versonnex"><option value="Ségny">
               <option value="Genève"><option value="Meyrin"><option value="Le Grand-Saconnex"><option value="Vernier"><option value="Versoix">
               <option value="Coppet"><option value="Nyon"><option value="Gland">
             </datalist>
             <p class="form__error" id="err-city" role="alert" hidden data-i18n="b.errCity">Indiquez votre commune pour que je vérifie le déplacement.</p>
+          </div>
+
+          <div class="form__choices">
+            <fieldset class="choice" aria-describedby="err-shelter">
+              <legend class="form__label"><span data-i18n="b.shelter">Garage ou abri couvert ?</span> <span class="req" aria-hidden="true">*</span></legend>
+              <div class="choice__opts">
+                <label class="choice__opt"><input type="radio" name="shelter" value="yes"><span data-i18n="b.yes">Oui</span></label>
+                <label class="choice__opt"><input type="radio" name="shelter" value="no"><span data-i18n="b.no">Non</span></label>
+                <label class="choice__opt"><input type="radio" name="shelter" value="unsure"><span data-i18n="b.unsure">Je ne sais pas</span></label>
+              </div>
+              <p class="form__hint" data-i18n="b.shelterHint">Utile en cas de pluie pour choisir le bon jour.</p>
+              <p class="form__error" id="err-shelter" role="alert" hidden data-i18n="b.errChoice">Choisissez une réponse.</p>
+            </fieldset>
+            <fieldset class="choice" aria-describedby="err-power">
+              <legend class="form__label"><span data-i18n="b.power">Prise électrique accessible ?</span> <span class="req" aria-hidden="true">*</span></legend>
+              <div class="choice__opts">
+                <label class="choice__opt"><input type="radio" name="power" value="yes"><span data-i18n="b.yes">Oui</span></label>
+                <label class="choice__opt"><input type="radio" name="power" value="no"><span data-i18n="b.no">Non</span></label>
+                <label class="choice__opt"><input type="radio" name="power" value="unsure"><span data-i18n="b.unsure">Je ne sais pas</span></label>
+              </div>
+              <p class="form__hint" data-i18n="b.powerHint">À proximité du véhicule (rallonge possible).</p>
+              <p class="form__error" id="err-power" role="alert" hidden data-i18n="b.errChoice">Choisissez une réponse.</p>
+            </fieldset>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="f-car" class="form__label"><span data-i18n="b.car">Véhicule (marque, modèle)</span> <span class="form__opt" data-i18n="b.optional">(facultatif)</span></label>
+              <input id="f-car" name="car" type="text" autocomplete="off" placeholder="Ex. Peugeot 3008" data-i18n-ph="b.carPh">
+            </div>
+            <div class="field">
+              <label for="f-name" class="form__label"><span data-i18n="b.name">Votre prénom</span> <span class="form__opt" data-i18n="b.optional">(facultatif)</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="given-name">
+            </div>
           </div>
 
           <div class="form__row">
@@ -543,6 +583,22 @@
           </button>
           <p class="form__help" data-i18n="b.help">WhatsApp s'ouvre avec votre message pré-rempli. Vous pourrez le relire avant de l'envoyer.</p>
         </form>
+
+        <!-- Affiché après l'envoi du formulaire -->
+        <div class="book-done" id="booking-done" hidden tabindex="-1" aria-labelledby="done-title">
+          <span class="book-done__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+          <h3 id="done-title" class="book-done__title" data-i18n="d.title">Plus qu'une étape !</h3>
+          <p class="book-done__lead" data-i18n="d.lead">Votre message est prêt dans WhatsApp. Pour que je puisse vous confirmer le prix final :</p>
+          <ol class="book-done__steps" role="list">
+            <li><span class="book-done__num" aria-hidden="true">1</span><span data-i18n-html="d.s1"><strong>Envoyez le message</strong> dans WhatsApp.</span></li>
+            <li><span class="book-done__num" aria-hidden="true">2</span><span data-i18n-html="d.s2"><strong>Ajoutez 1 à 2 photos</strong> de votre véhicule (intérieur et extérieur) dans la conversation.</span></li>
+            <li><span class="book-done__num" aria-hidden="true">3</span><span data-i18n-html="d.s3"><strong>Je vous réponds</strong> avec le prix final et un créneau.</span></li>
+          </ol>
+          <a class="btn btn--gold btn--block" id="done-reopen" href="https://wa.me/33666168939" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="d.reopen">Rouvrir WhatsApp</span>
+          </a>
+          <button type="button" class="book-done__edit" id="done-edit" data-i18n="d.edit">Modifier ma demande</button>
+        </div>
       </div>
     </section>
   </main>
@@ -670,7 +726,7 @@
             <span class="proto__num" aria-hidden="true">1</span>
             <div>
               <h3 class="proto__title" data-i18n="proto.ext.1t">Un lavage sans rinçage, pensé pour préserver la peinture.</h3>
-              <p data-i18n="proto.ext.1d">Des produits qui enrobent la saleté et la décollent en douceur, sans frotter à sec. Pas de jet haute pression, pas d'eau qui coule chez vous.</p>
+              <p data-i18n="proto.ext.1d">Des produits qui enrobent la saleté et la décollent en douceur, sans frotter à sec et sans jet haute pression.</p>
             </div>
           </li>
           <li class="proto__step">
@@ -697,8 +753,8 @@
           <li class="proto__step">
             <span class="proto__num" aria-hidden="true">5</span>
             <div>
-              <h3 class="proto__title" data-i18n="proto.ext.5t">Zéro rejet, 100 % à domicile.</h3>
-              <p data-i18n="proto.ext.5d">Aucune eau sale ni aucun produit laissé dans l'allée ou dans les égouts. Le service vient à vous et repart sans laisser de trace.</p>
+              <h3 class="proto__title" data-i18n="proto.ext.5t">Un service 100 % à domicile.</h3>
+              <p data-i18n="proto.ext.5d">Je viens chez vous avec tout le matériel nécessaire : vous n'avez ni à vous déplacer, ni à attendre dans une station de lavage.</p>
             </div>
           </li>
         </ol>
@@ -735,6 +791,7 @@
         <h2 class="footer__h" data-i18n="ft.contact">Contact</h2>
         <ul role="list">
           <li><a href="https://wa.me/33666168939" target="_blank" rel="noopener">WhatsApp · +33 6 66 16 89 39</a></li>
+          <li><a href="mailto:damindetailing@gmail.com">damindetailing@gmail.com</a></li>
           <li data-i18n="ft.hours">Tous les jours · dimanche : formule extérieur uniquement</li>
           <li>damindetailing.com</li>
         </ul>
@@ -760,14 +817,14 @@
         <p class="legal__updated" data-i18n="legal.updated">Dernière mise à jour : octobre 2026</p>
 
         <h3 data-i18n="legal.h1">Éditeur du site</h3>
-        <p data-i18n-html="legal.p1">Le site damindetailing.com est édité par <strong>Damin Detailing</strong>, entreprise individuelle (micro-entreprise) exploitée par <span class="todo">[Prénom NOM]</span>.</p>
+        <p data-i18n-html="legal.p1">Le site damindetailing.com est édité par <strong>Damin Detailing</strong>, entreprise individuelle (micro-entreprise) exploitée par Damin Abdulaziz.</p>
         <ul class="legal__list">
-          <li data-i18n-html="legal.l1"><strong>Adresse :</strong> <span class="todo">[Adresse postale complète]</span></li>
-          <li data-i18n-html="legal.l2"><strong>SIRET :</strong> <span class="todo">[N° SIRET]</span> — immatriculée au Registre national des entreprises (RNE)</li>
+          <li data-i18n-html="legal.l1"><strong>Adresse :</strong> 546 Rue François Estier, 01170 Échenevex, France</li>
+          <li data-i18n-html="legal.l2"><strong>SIRET :</strong> 923 142 418 00014 — immatriculée au Registre national des entreprises (RNE)</li>
           <li data-i18n-html="legal.l3"><strong>TVA :</strong> TVA non applicable, article 293 B du Code général des impôts</li>
           <li data-i18n-html="legal.l4"><strong>Téléphone / WhatsApp :</strong> <a href="https://wa.me/33666168939" target="_blank" rel="noopener">+33 6 66 16 89 39</a></li>
-          <li data-i18n-html="legal.l5"><strong>E-mail :</strong> <span class="todo">[adresse e-mail]</span></li>
-          <li data-i18n-html="legal.l6"><strong>Directeur de la publication :</strong> <span class="todo">[Prénom NOM]</span></li>
+          <li data-i18n-html="legal.l5"><strong>E-mail :</strong> <a href="mailto:damindetailing@gmail.com">damindetailing@gmail.com</a></li>
+          <li data-i18n-html="legal.l6"><strong>Directeur de la publication :</strong> Damin Abdulaziz</li>
         </ul>
 
         <h3 data-i18n="legal.h2">Hébergement</h3>
@@ -782,7 +839,7 @@
         <h3 data-i18n="legal.h5">Données personnelles</h3>
         <p data-i18n="legal.p5">Le site ne collecte et n'enregistre aucune donnée personnelle sur ses serveurs. Le formulaire de réservation ne transmet rien par lui-même : il prépare un message que vous choisissez ou non d'envoyer via WhatsApp (service édité par WhatsApp Ireland Ltd., groupe Meta).</p>
         <p data-i18n="legal.p6">Les informations que vous transmettez ainsi (prénom, véhicule, commune, date souhaitée, précisions) sont utilisées uniquement pour répondre à votre demande, organiser la prestation et assurer le suivi client. Elles ne sont jamais revendues ni cédées. Elles sont conservées pendant la durée de la relation commerciale, puis au maximum 3 ans après le dernier contact, sauf obligation légale de conservation plus longue (factures notamment).</p>
-        <p data-i18n-html="legal.p7">Conformément au Règlement général sur la protection des données (RGPD) et, pour les clients résidant en Suisse, à la loi fédérale sur la protection des données (nLPD), vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation du traitement de vos données. Pour l'exercer, contactez Damin Detailing par WhatsApp ou par e-mail à <span class="todo">[adresse e-mail]</span>. Vous pouvez également introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) ou, en Suisse, du Préposé fédéral à la protection des données (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>).</p>
+        <p data-i18n-html="legal.p7">Conformément au Règlement général sur la protection des données (RGPD) et, pour les clients résidant en Suisse, à la loi fédérale sur la protection des données (nLPD), vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation du traitement de vos données. Pour l'exercer, contactez Damin Detailing par WhatsApp ou par e-mail à <a href="mailto:damindetailing@gmail.com">damindetailing@gmail.com</a>. Vous pouvez également introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) ou, en Suisse, du Préposé fédéral à la protection des données (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>).</p>
 
         <h3 data-i18n="legal.h6">Cookies et services tiers</h3>
         <p data-i18n="legal.p8">Le site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Seule votre préférence de langue (français / anglais) est enregistrée dans votre navigateur, pour vous éviter de la choisir à chaque visite : ce stockage technique ne nécessite pas de consentement.</p>
