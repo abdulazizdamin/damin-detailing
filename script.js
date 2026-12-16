@@ -124,7 +124,10 @@
     'wa.aria': 'Message on WhatsApp',
     'proto.open': 'See the detailed process', 'proto.close': 'Close',
     'proto.eyebrow': 'Detailed process', 'proto.book': 'Book this package',
-    'legal.link': 'Legal notice', 'legal.title': 'Legal notice', 'legal.updated': 'Last updated: October 2026',
+    'legal.link': 'Legal notice', 'legal.title': 'Legal notice', 'legal.updated': 'Last updated: December 2026',
+    'ck.title': 'Your cookie preferences',
+    'ck.text': 'I use Google cookies to measure how well my ads perform. You can accept or refuse them: the website works the same way either way.',
+    'ck.deny': 'Refuse', 'ck.accept': 'Accept', 'ck.more': 'Learn more', 'ck.manage': 'Manage cookies',
     'legal.h1': 'Website publisher',
     'legal.p1': 'The website damindetailing.com is published by <strong>Damin ABDULAZIZ</strong>, sole trader (French “entrepreneur individuel – EI”, micro-entreprise), trading as <strong>Damin Detailing</strong>.',
     'legal.l1': '<strong>Address:</strong> 546 Rue François Estier, 01170 Échenevex, France',
@@ -140,11 +143,11 @@
     'legal.h4': 'Consumer mediation',
     'legal.p4': 'In accordance with articles L.612-1 et seq. of the French Consumer Code, if a dispute cannot be settled amicably, consumer customers may use the following consumer mediator free of charge: <strong>CM2C</strong>, 49 rue de Ponthieu, 75008 Paris, France — tel. +33 1 89 47 00 14 — <a href="mailto:litiges@cm2c.net">litiges@cm2c.net</a> — online claims: <a href="https://www.cm2c.net/declarer-un-litige.php" target="_blank" rel="noopener">cm2c.net/declarer-un-litige.php</a>. Before contacting the mediator, the customer must first send a written complaint to Damin Detailing.',
     'legal.h5': 'Personal data',
-    'legal.p5': 'This website does not collect or store any personal data on its servers. The booking form does not send anything by itself: it prepares a message that you choose whether or not to send via WhatsApp (a service provided by WhatsApp Ireland Ltd., Meta group).',
+    'legal.p5': 'This website does not store any personal data on its servers (for ad measurement, see “Cookies and third-party services” below). The booking form does not send anything by itself: it prepares a message that you choose whether or not to send via WhatsApp (a service provided by WhatsApp Ireland Ltd., Meta group).',
     'legal.p6': 'The information you send this way (first name, vehicle, town, preferred date, details) is used solely to respond to your request, organise the service and provide customer follow-up. It is never sold or passed on. It is kept for the duration of the business relationship, then for no more than 3 years after the last contact, unless a longer retention period is required by law (invoices in particular).',
     'legal.p7': 'Under the General Data Protection Regulation (GDPR) and, for customers living in Switzerland, the Swiss Federal Act on Data Protection (nFADP), you have the right to access, rectify, erase, object to and restrict the processing of your data. To exercise these rights, contact Damin Detailing via WhatsApp or by email at <a href="mailto:damindetailing@gmail.com">damindetailing@gmail.com</a>. You may also lodge a complaint with the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) or, in Switzerland, with the Federal Data Protection and Information Commissioner (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>).',
     'legal.h6': 'Cookies and third-party services',
-    'legal.p8': 'This website uses no advertising cookies and no audience measurement tools. Only your language preference (French / English) is stored in your browser so you don’t have to choose it on every visit: this technical storage does not require consent.',
+    'legal.p8': 'With your consent only, this website uses Google Tag Manager and Google Ads (Google Ireland Ltd.) to measure the effectiveness of its ads, for example whether a booking request follows a click on an ad. These tools set cookies and may transfer data to Google, including outside the European Union. They are only activated if you click “Accept” in the banner shown on your first visit; your choice is kept for 6 months and you can change it at any time via “Manage cookies” at the bottom of the page. Your language preference (French / English) is also stored in your browser: this technical storage does not require consent.',
     'legal.p9': 'To display the website, some content is loaded from third-party services, which may receive your IP address: the fonts (Google Fonts, Google Ireland Ltd.) and the service area map (OpenStreetMap).',
     'legal.h7': 'Intellectual property',
     'legal.p10': 'All elements of this website (logo, text, photographs, layout) are the property of Damin Detailing or used with permission. Any full or partial reproduction or reuse without prior written permission is prohibited.',
@@ -451,6 +454,10 @@
 
       window.open(waUrl(buildMessage()), '_blank', 'noopener');
 
+      // Conversion principale pour Google Ads : demande de réservation envoyée vers WhatsApp
+      const PLAN_PRICE = { interieur: 140, exterieur: 60, complete: 180 };
+      track('whatsapp_booking', { formule: plan, value: PLAN_PRICE[plan] || 0, currency: 'EUR' });
+
       // Rappel de la dernière étape : envoyer des photos
       form.hidden = true;
       done.hidden = false;
@@ -503,6 +510,57 @@
     const update = () => btn.classList.toggle('is-hidden', state.hero || state.book);
     new IntersectionObserver(([e]) => { state.hero = e.isIntersecting; update(); }, { threshold: .35 }).observe(hero);
     new IntersectionObserver(([e]) => { state.book = e.isIntersecting; update(); }, { threshold: .15 }).observe(book);
+  }
+
+  /* ---------------- Cookies : consentement + mesure des conversions ---------------- */
+  const CONSENT_KEY = 'damin-consent';
+  const CONSENT_DAYS = 182; // le choix est redemandé après 6 mois
+
+  function readConsent() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+      if (c && (c.s === 'granted' || c.s === 'denied') && Date.now() - c.t < CONSENT_DAYS * 864e5) return c.s;
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+
+  // Événement envoyé à Google Tag Manager (ignoré tant que l'utilisateur n'a pas accepté)
+  function track(event, data = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event, ...data });
+  }
+
+  function initConsent() {
+    const banner = $('#cookie-banner');
+    if (!banner) return;
+    const root = document.documentElement;
+    const show = open => { banner.hidden = !open; root.classList.toggle('cookie-open', open); };
+
+    $$('[data-consent]', banner).forEach(btn => btn.addEventListener('click', () => {
+      const choice = btn.dataset.consent;
+      const before = readConsent();
+      try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ s: choice, t: Date.now() })); } catch (e) { /* ignore */ }
+      show(false);
+      if (choice === 'granted') window.loadGTM && window.loadGTM();
+      else if (window.__gtmLoaded || before === 'granted') {
+        // Retrait du consentement : on recharge pour couper Google Tag Manager
+        if (typeof window.gtag === 'function') window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+        location.reload();
+      }
+    }));
+
+    const manage = $('#cookie-manage');
+    if (manage) manage.addEventListener('click', () => { show(true); $('[data-consent="granted"]', banner).focus(); });
+
+    if (!readConsent()) show(true);
+
+    // Clics vers WhatsApp (bouton flottant, FAQ, contact…)
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href*="wa.me"]');
+      if (!a) return;
+      const where = a.closest('section, footer, .wa-float, .book-done');
+      track('whatsapp_click', { link_location: (where && (where.id || where.className.split(' ')[0])) || 'page' });
+    });
   }
 
   /* ---------------- Carrousel des formules (mobile) ---------------- */
@@ -663,6 +721,7 @@
   initFloat();
   initPlansCarousel();
   initZoneMap();
+  initConsent();
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 })();

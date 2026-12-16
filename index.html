@@ -57,6 +57,28 @@
   }
   </script>
   <script>document.documentElement.classList.add('js')</script>
+
+  <!-- Google Tag Manager (GTM-NPHKRRWL) — chargé UNIQUEMENT après accord via le bandeau cookies (RGPD / CNIL).
+       Choix conservé 6 mois dans localStorage « damin-consent ». -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    window.loadGTM = function () {
+      if (window.__gtmLoaded) return;
+      window.__gtmLoaded = true;
+      gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NPHKRRWL';
+      document.head.appendChild(s);
+    };
+    try {
+      var c = JSON.parse(localStorage.getItem('damin-consent') || 'null');
+      if (c && c.s === 'granted' && Date.now() - c.t < 182 * 864e5) window.loadGTM();
+    } catch (e) {}
+  </script>
 </head>
 <body id="top">
   <!-- ============ ICON SPRITE ============ -->
@@ -799,7 +821,7 @@
       </div>
     </div>
     <div class="container footer__bottom">
-      <p>© <span id="year">2026</span> Damin Detailing <span aria-hidden="true">·</span> <button type="button" class="footer__legal" data-proto="legal" aria-haspopup="dialog" data-i18n="legal.link">Mentions légales</button></p>
+      <p>© <span id="year">2026</span> Damin Detailing <span aria-hidden="true">·</span> <button type="button" class="footer__legal" data-proto="legal" aria-haspopup="dialog" data-i18n="legal.link">Mentions légales</button> <span aria-hidden="true">·</span> <button type="button" class="footer__legal" id="cookie-manage" data-i18n="ck.manage">Gérer les cookies</button></p>
       <a href="#top" data-i18n="ft.top">Retour en haut ↑</a>
     </div>
   </footer>
@@ -815,7 +837,7 @@
         </button>
       </div>
       <div class="modal__body legal">
-        <p class="legal__updated" data-i18n="legal.updated">Dernière mise à jour : octobre 2026</p>
+        <p class="legal__updated" data-i18n="legal.updated">Dernière mise à jour : décembre 2026</p>
 
         <h3 data-i18n="legal.h1">Éditeur du site</h3>
         <p data-i18n-html="legal.p1">Le site damindetailing.com est édité par <strong>Damin ABDULAZIZ</strong>, entrepreneur individuel (EI, micro-entreprise), exerçant sous le nom commercial <strong>Damin Detailing</strong>.</p>
@@ -838,12 +860,12 @@
         <p data-i18n-html="legal.p4">Conformément aux articles L.612-1 et suivants du Code de la consommation, en cas de litige non résolu à l'amiable, le client consommateur peut recourir gratuitement au médiateur de la consommation suivant : <strong>CM2C</strong>, 49 rue de Ponthieu, 75008 Paris — tél. 01 89 47 00 14 — <a href="mailto:litiges@cm2c.net">litiges@cm2c.net</a> — saisine en ligne : <a href="https://www.cm2c.net/declarer-un-litige.php" target="_blank" rel="noopener">cm2c.net/declarer-un-litige.php</a>. Avant de saisir le médiateur, le client doit d'abord adresser une réclamation écrite à Damin Detailing.</p>
 
         <h3 data-i18n="legal.h5">Données personnelles</h3>
-        <p data-i18n="legal.p5">Le site ne collecte et n'enregistre aucune donnée personnelle sur ses serveurs. Le formulaire de réservation ne transmet rien par lui-même : il prépare un message que vous choisissez ou non d'envoyer via WhatsApp (service édité par WhatsApp Ireland Ltd., groupe Meta).</p>
+        <p data-i18n="legal.p5">Le site n'enregistre aucune donnée personnelle sur ses serveurs (pour la mesure publicitaire, voir « Cookies et services tiers » ci-dessous). Le formulaire de réservation ne transmet rien par lui-même : il prépare un message que vous choisissez ou non d'envoyer via WhatsApp (service édité par WhatsApp Ireland Ltd., groupe Meta).</p>
         <p data-i18n="legal.p6">Les informations que vous transmettez ainsi (prénom, véhicule, commune, date souhaitée, précisions) sont utilisées uniquement pour répondre à votre demande, organiser la prestation et assurer le suivi client. Elles ne sont jamais revendues ni cédées. Elles sont conservées pendant la durée de la relation commerciale, puis au maximum 3 ans après le dernier contact, sauf obligation légale de conservation plus longue (factures notamment).</p>
         <p data-i18n-html="legal.p7">Conformément au Règlement général sur la protection des données (RGPD) et, pour les clients résidant en Suisse, à la loi fédérale sur la protection des données (nLPD), vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation du traitement de vos données. Pour l'exercer, contactez Damin Detailing par WhatsApp ou par e-mail à <a href="mailto:damindetailing@gmail.com">damindetailing@gmail.com</a>. Vous pouvez également introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>) ou, en Suisse, du Préposé fédéral à la protection des données (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">edoeb.admin.ch</a>).</p>
 
         <h3 data-i18n="legal.h6">Cookies et services tiers</h3>
-        <p data-i18n="legal.p8">Le site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Seule votre préférence de langue (français / anglais) est enregistrée dans votre navigateur, pour vous éviter de la choisir à chaque visite : ce stockage technique ne nécessite pas de consentement.</p>
+        <p data-i18n="legal.p8">Uniquement avec votre accord, le site utilise Google Tag Manager et Google Ads (Google Ireland Ltd.) pour mesurer l'efficacité de ses publicités, par exemple savoir si une demande de réservation fait suite à un clic sur une annonce. Ces outils déposent des cookies et peuvent transmettre des données à Google, y compris hors de l'Union européenne. Ils ne sont activés que si vous cliquez sur « Accepter » dans le bandeau affiché lors de votre première visite ; votre choix est conservé 6 mois et vous pouvez le modifier à tout moment via « Gérer les cookies » en bas de page. Votre préférence de langue (français / anglais) est également enregistrée dans votre navigateur : ce stockage technique ne nécessite pas de consentement.</p>
         <p data-i18n="legal.p9">Pour afficher le site, certains contenus sont chargés depuis des services tiers, qui peuvent recevoir votre adresse IP : les polices de caractères (Google Fonts, Google Ireland Ltd.) et la carte de la zone d'intervention (OpenStreetMap).</p>
 
         <h3 data-i18n="legal.h7">Propriété intellectuelle</h3>
@@ -862,6 +884,17 @@
   <a class="wa-float" href="https://wa.me/33666168939" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp" data-i18n-aria="wa.aria" data-wa="hello">
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
+
+  <!-- Bandeau cookies : refuser aussi simple qu'accepter (recommandations CNIL) -->
+  <div class="cookie" id="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+    <p class="cookie__title" id="cookie-title" data-i18n="ck.title">Vos préférences de cookies</p>
+    <p class="cookie__text" data-i18n="ck.text">J'utilise des cookies Google pour mesurer l'efficacité de mes publicités. Vous pouvez les accepter ou les refuser : le site fonctionne de la même façon dans les deux cas.</p>
+    <div class="cookie__actions">
+      <button type="button" class="btn btn--outline cookie__btn" data-consent="denied" data-i18n="ck.deny">Refuser</button>
+      <button type="button" class="btn btn--primary cookie__btn" data-consent="granted" data-i18n="ck.accept">Accepter</button>
+    </div>
+    <button type="button" class="cookie__more" data-proto="legal" aria-haspopup="dialog" data-i18n="ck.more">En savoir plus</button>
+  </div>
 
   <script src="script.js" defer></script>
 </body>
