@@ -336,11 +336,30 @@
 
         <!--
           ========= POUR AJOUTER UNE RÉALISATION =========
-          1. Photos carrées, même cadrage avant et après, dans assets/img/avant-apres/
-          2. Copier/coller un bloc <figure class="ba-card">…</figure> ci-dessous et changer
-             les deux images, leurs textes alt et la légende.
+          Les réalisations sont rangées par véhicule : 1 onglet = 1 panneau.
+          - Même véhicule : copier/coller un bloc <figure class="ba-card">…</figure> dans son panneau.
+            Photos carrées, même cadrage avant et après, dans assets/img/avant-apres/
+          - Nouveau véhicule : copier un bouton <button class="ba-tab"> et un <div class="ba-panel">,
+            puis changer les id (ba-t-xxx / ba-p-xxx) et les aria-controls / aria-labelledby.
         -->
-        <div class="ba-grid reveal">
+        <div class="ba-tabs reveal" role="tablist" aria-label="Choisir un véhicule" data-i18n-aria="ba.tabs">
+          <button class="ba-tab" type="button" role="tab" id="ba-t-porsche" aria-controls="ba-p-porsche" aria-selected="true">
+            <span class="ba-tab__name">Porsche 911</span>
+            <span class="ba-tab__meta"><svg class="icon" aria-hidden="true"><use href="#i-move"/></svg><span data-i18n="ba.photos">2 photos</span></span>
+          </button>
+          <button class="ba-tab" type="button" role="tab" id="ba-t-lexus" aria-controls="ba-p-lexus" aria-selected="false" tabindex="-1">
+            <span class="ba-tab__name">Lexus NX</span>
+            <span class="ba-tab__meta"><svg class="icon" aria-hidden="true"><use href="#i-move"/></svg><span data-i18n="ba.photos">2 photos</span></span>
+          </button>
+          <button class="ba-tab" type="button" role="tab" id="ba-t-mercedes" aria-controls="ba-p-mercedes" aria-selected="false" tabindex="-1">
+            <span class="ba-tab__name">Mercedes GLA</span>
+            <span class="ba-tab__meta"><span class="ba-tab__play" aria-hidden="true"></span><span data-i18n="ba.videos">2 vidéos</span></span>
+          </button>
+        </div>
+
+        <div class="ba-panels reveal">
+        <div class="ba-panel" id="ba-p-porsche" role="tabpanel" aria-labelledby="ba-t-porsche">
+        <div class="ba-grid">
           <figure class="ba-card">
             <div class="ba">
               <div class="ba__before"><img src="assets/img/avant-apres/porsche911-interieur-avant.jpg" width="720" height="720" loading="lazy" alt="Habitacle de la Porsche 911 Carrera 4S avant le nettoyage" data-i18n-alt="ba.p1before"></div>
@@ -371,6 +390,70 @@
             </figcaption>
           </figure>
         </div>
+        </div>
+
+        <div class="ba-panel" id="ba-p-lexus" role="tabpanel" aria-labelledby="ba-t-lexus" hidden>
+        <div class="ba-grid">
+          <figure class="ba-card">
+            <div class="ba">
+              <div class="ba__before"><img src="assets/img/avant-apres/lexusnx-avant-avant.jpg" width="1000" height="1000" loading="lazy" alt="Places avant du Lexus NX F Sport avant le nettoyage, tapis couverts de feuilles et de débris" data-i18n-alt="ba.p3before"></div>
+              <div class="ba__after"><img src="assets/img/avant-apres/lexusnx-avant-apres.jpg" width="1000" height="1000" loading="lazy" alt="Places avant du Lexus NX F Sport après le nettoyage, tapis et sièges propres" data-i18n-alt="ba.p3after"></div>
+              <span class="ba__label ba__label--l" data-i18n="ba.before">Avant</span>
+              <span class="ba__label ba__label--r" data-i18n="ba.after">Après</span>
+              <span class="ba__handle" aria-hidden="true"><svg class="icon"><use href="#i-move"/></svg></span>
+              <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : places avant" data-i18n-aria="ba.aria3">
+            </div>
+            <figcaption class="ba-card__cap">
+              <strong>Lexus NX F Sport</strong>
+              <span><span data-i18n="ba.front">Places avant</span> · <span data-i18n="f.int.name">Formule Intérieur</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="ba-card">
+            <div class="ba">
+              <div class="ba__before"><img src="assets/img/avant-apres/lexusnx-arriere-avant.jpg" width="1000" height="1000" loading="lazy" alt="Banquette arrière du Lexus NX F Sport avant le nettoyage" data-i18n-alt="ba.p4before"></div>
+              <div class="ba__after"><img src="assets/img/avant-apres/lexusnx-arriere-apres.jpg" width="1000" height="1000" loading="lazy" alt="Banquette arrière du Lexus NX F Sport après le nettoyage, cuir et moquette propres" data-i18n-alt="ba.p4after"></div>
+              <span class="ba__label ba__label--l" data-i18n="ba.before">Avant</span>
+              <span class="ba__label ba__label--r" data-i18n="ba.after">Après</span>
+              <span class="ba__handle" aria-hidden="true"><svg class="icon"><use href="#i-move"/></svg></span>
+              <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : banquette arrière" data-i18n-aria="ba.aria4">
+            </div>
+            <figcaption class="ba-card__cap">
+              <strong>Lexus NX F Sport</strong>
+              <span><span data-i18n="ba.rear">Banquette arrière</span> · <span data-i18n="f.int.name">Formule Intérieur</span></span>
+            </figcaption>
+          </figure>
+        </div>
+        </div>
+
+        <!-- Vidéos avant → après : data-switch = seconde où l'on passe à « Après » -->
+        <div class="ba-panel" id="ba-p-mercedes" role="tabpanel" aria-labelledby="ba-t-mercedes" hidden>
+        <div class="ba-videos">
+          <figure class="ba-card">
+            <div class="bav" data-switch="5.2">
+              <video src="assets/video/mercedes-avant.mp4" poster="assets/video/mercedes-avant.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Vidéo de l'habitacle avant de la Mercedes GLA, avant puis après le nettoyage" data-i18n-aria="ba.v1"></video>
+              <span class="ba__label ba__label--l bav__label bav__label--before" data-i18n="ba.before">Avant</span>
+              <span class="ba__label ba__label--r bav__label bav__label--after" data-i18n="ba.after">Après</span>
+            </div>
+            <figcaption class="ba-card__cap">
+              <strong data-i18n="ba.merc">Mercedes GLA</strong>
+              <span><span data-i18n="ba.front">Places avant</span> · <span data-i18n="f.int.name">Formule Intérieur</span></span>
+            </figcaption>
+          </figure>
+          <figure class="ba-card">
+            <div class="bav" data-switch="5.2">
+              <video src="assets/video/mercedes-arriere.mp4" poster="assets/video/mercedes-arriere.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Vidéo de la banquette arrière de la Mercedes GLA, avant puis après le nettoyage" data-i18n-aria="ba.v2"></video>
+              <span class="ba__label ba__label--l bav__label bav__label--before" data-i18n="ba.before">Avant</span>
+              <span class="ba__label ba__label--r bav__label bav__label--after" data-i18n="ba.after">Après</span>
+            </div>
+            <figcaption class="ba-card__cap">
+              <strong data-i18n="ba.merc">Mercedes GLA</strong>
+              <span><span data-i18n="ba.rear">Banquette arrière</span> · <span data-i18n="f.int.name">Formule Intérieur</span></span>
+            </figcaption>
+          </figure>
+        </div>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -382,22 +465,37 @@
           <h2 id="zone-title" class="h2" data-i18n-html="z.title">Des deux côtés<br><em>de la frontière.</em></h2>
           <p class="section__lead" data-i18n="z.lead">J'interviens dans tout le Pays de Gex et le bassin lémanique, en France comme en Suisse.</p>
 
+          <!-- Communes repliées : résumé + « voir tout ». Les noms des <li> doivent correspondre à zone.json (lien avec la carte). -->
           <div class="zone__groups">
-            <div>
-              <h3 class="zone__h"><span class="flag" aria-hidden="true">FR</span><span data-i18n="z.fr">Pays de Gex</span></h3>
+            <details class="zone__group">
+              <summary class="zone__sum">
+                <span class="flag" aria-hidden="true">FR</span>
+                <span class="zone__sum-text">
+                  <span class="zone__h"><span data-i18n="z.fr">Pays de Gex</span><span class="zone__count" data-i18n="z.count">17 communes</span></span>
+                  <span class="zone__preview">Gex, Divonne-les-Bains, Ferney-Voltaire, Saint-Genis-Pouilly…</span>
+                </span>
+                <span class="zone__chev" aria-hidden="true"></span>
+              </summary>
               <ul class="chips" role="list">
                 <li>Gex</li><li>Échenevex</li><li>Crozet</li><li>Chevry</li><li>Sauverny</li><li>Vesancy</li><li>Grilly</li><li>Divonne-les-Bains</li><li>Ferney-Voltaire</li><li>Saint-Genis-Pouilly</li>
                 <li>Prévessin-Moëns</li><li>Ornex</li><li>Cessy</li><li>Thoiry</li><li>Sergy</li><li>Versonnex</li><li>Ségny</li>
               </ul>
-            </div>
-            <div>
-              <h3 class="zone__h"><span class="flag" aria-hidden="true">CH</span><span data-i18n="z.ch">Bassin lémanique</span></h3>
+            </details>
+            <details class="zone__group">
+              <summary class="zone__sum">
+                <span class="flag" aria-hidden="true">CH</span>
+                <span class="zone__sum-text">
+                  <span class="zone__h"><span data-i18n="z.ch">Bassin lémanique</span><span class="zone__count" data-i18n="z.count">17 communes</span></span>
+                  <span class="zone__preview">Genève, Meyrin, Versoix, Coppet, Founex…</span>
+                </span>
+                <span class="zone__chev" aria-hidden="true"></span>
+              </summary>
               <ul class="chips" role="list">
                 <li>Genève</li><li>Meyrin</li><li>Le Grand-Saconnex</li><li>Vernier</li><li>Pregny-Chambésy</li><li>Bellevue</li>
                 <li>Genthod</li><li>Collex-Bossy</li><li>Versoix</li><li>Mies</li><li>Tannay</li><li>Coppet</li><li>Commugny</li>
                 <li>Founex</li><li>Chavannes-des-Bois</li><li>Chavannes-de-Bogis</li><li>Bogis-Bossey</li>
               </ul>
-            </div>
+            </details>
           </div>
           <p class="zone__note"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n-html="z.note">Votre commune n'est pas dans la liste ? <a href="#reserver">Écrivez-moi</a>, je vous confirme si je peux venir.</span></p>
         </div>
@@ -411,7 +509,9 @@
     </section>
 
     <!-- ============ AVIS ============ -->
-    <section class="section section--alt" id="avis" aria-labelledby="avis-title">
+    <!-- Section masquée pour l'instant (1 seul avis).
+         Pour la remettre : supprimer le mot « hidden » sur la ligne ci-dessous. -->
+    <section class="section section--alt" id="avis" aria-labelledby="avis-title" hidden>
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow" data-i18n="r.eyebrow">Avis clients</p>

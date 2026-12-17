@@ -66,10 +66,19 @@
     'ba.p1before': 'Porsche 911 Carrera 4S cabin before cleaning', 'ba.p1after': 'Porsche 911 Carrera 4S cabin after cleaning',
     'ba.p2before': 'Porsche 911 Carrera 4S front boot before cleaning, carpet covered in debris',
     'ba.p2after': 'Porsche 911 Carrera 4S front boot after cleaning, clean carpet',
+    'ba.front': 'Front seats', 'ba.rear': 'Rear seats', 'ba.merc': 'Mercedes GLA',
+    'ba.tabs': 'Choose a vehicle', 'ba.photos': '2 photos', 'ba.videos': '2 videos',
+    'ba.v1': 'Video of the Mercedes GLA front cabin, before then after cleaning',
+    'ba.v2': 'Video of the Mercedes GLA rear bench, before then after cleaning',
+    'ba.aria3': 'Compare before and after: front seats', 'ba.aria4': 'Compare before and after: rear seats',
+    'ba.p3before': 'Lexus NX F Sport front seats before cleaning, mats covered in leaves and debris',
+    'ba.p3after': 'Lexus NX F Sport front seats after cleaning, clean mats and seats',
+    'ba.p4before': 'Lexus NX F Sport rear bench before cleaning',
+    'ba.p4after': 'Lexus NX F Sport rear bench after cleaning, clean leather and carpet',
     'z.eyebrow': 'Service area',
     'z.title': 'On both sides<br><em>of the border.</em>',
     'z.lead': 'I cover the whole Pays de Gex and the Lake Geneva region, in France and in Switzerland.',
-    'z.fr': 'Pays de Gex', 'z.ch': 'Lake Geneva region',
+    'z.fr': 'Pays de Gex', 'z.ch': 'Lake Geneva region', 'z.count': '17 towns',
     'z.note': 'Your town isn’t listed? <a href="#reserver">Message me</a> and I’ll confirm whether I can come.',
     'z.mapTitle': 'Service area map: Pays de Gex and Lake Geneva region',
     'z.legend': 'Towns served',
@@ -340,6 +349,35 @@
     });
   }
 
+  /* Onglets des réalisations (1 onglet = 1 véhicule) */
+  function initBATabs() {
+    const list = $('.ba-tabs');
+    if (!list) return;
+    const tabs = $$('.ba-tab', list);
+    const select = (tab, focus) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      });
+      if (focus) tab.focus();
+      // Sur mobile la barre d'onglets défile : on centre l'onglet choisi (horizontalement seulement)
+      list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+      document.dispatchEvent(new CustomEvent('ba:tab'));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (k === undefined) return;
+        e.preventDefault();
+        select(tabs[(k + tabs.length) % tabs.length], true);
+      });
+    });
+  }
+
   /* ---------------- Formulaire de réservation ---------------- */
   function initBooking() {
     const form = $('#booking-form');
@@ -607,6 +645,45 @@
     });
   }
 
+  /* Vidéos avant → après : lecture quand visibles, étiquette synchronisée */
+  function initBAVideos() {
+    const boxes = $$('.bav');
+    if (!boxes.length) return;
+    boxes.forEach(box => {
+      const v = box.querySelector('video');
+      const at = parseFloat(box.dataset.switch) || 0;
+      const sync = () => box.classList.toggle('is-after', v.currentTime >= at);
+      v.addEventListener('timeupdate', sync);
+      v.addEventListener('seeked', sync);
+      if (reduceMotion) { v.controls = true; v.preload = 'metadata'; }
+    });
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    // Les vidéos ont la même durée : on les lance ensemble et on les garde calées sur la première.
+    // Elles ne jouent que si leur onglet est ouvert ET qu'elles sont à l'écran.
+    const vids = boxes.map(b => b.querySelector('video'));
+    const lead = vids[0];
+    const wrap = boxes[0].closest('.ba-videos') || boxes[0];
+    const panel = wrap.closest('.ba-panel');
+    let inView = false;
+    lead.addEventListener('timeupdate', () => {
+      vids.slice(1).forEach(v => {
+        if (!v.paused && Math.abs(v.currentTime - lead.currentTime) > 0.2) v.currentTime = lead.currentTime;
+      });
+    });
+    const update = () => {
+      if (inView && !(panel && panel.hidden)) {
+        vids.forEach(v => { v.currentTime = lead.currentTime; const p = v.play(); if (p) p.catch(() => { v.controls = true; }); });
+      } else vids.forEach(v => v.pause());
+    };
+    new IntersectionObserver(entries => {
+      entries.forEach(e => { inView = e.isIntersecting; update(); });
+    }, { threshold: 0.35 }).observe(wrap);
+    document.addEventListener('ba:tab', () => {
+      if (panel && !panel.hidden) vids.forEach(v => { v.currentTime = 0; });
+      update();
+    });
+  }
+
   function initZoneMap() {
     const box = $('#zone-map');
     if (!box) return;
@@ -716,12 +793,14 @@
   initNav();
   initReveal();
   initBeforeAfter();
+  initBATabs();
   initBooking();
   initProtocols();
   initFloat();
   initPlansCarousel();
   initZoneMap();
   initConsent();
+  initBAVideos();
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 })();
