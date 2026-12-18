@@ -115,6 +115,18 @@
 
   <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
 
+  <!-- ============ BANDEAU D'OFFRE ============
+       Affiché par script.js tant que l'offre (OFFER.end) est active, puis masqué automatiquement. -->
+  <a class="offerbar" href="#reserver" data-offer hidden>
+    <span class="offerbar__tag" data-i18n="o.barTag">Offre de lancement</span>
+    <span class="offerbar__text">
+      <span class="offerbar__long" data-i18n-html="o.barLong">Jusqu'à <strong>−30 €</strong> sur toutes les formules, jusqu'au 3 janvier</span>
+      <span class="offerbar__short" data-i18n-html="o.barShort">Jusqu'à <strong>−30 €</strong> · jusqu'au 3/01</span>
+    </span>
+    <span class="offerbar__count" data-offer-count></span>
+    <span class="offerbar__cta"><span class="offerbar__cta-text" data-i18n="o.barCta">J'en profite</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+  </a>
+
   <!-- ============ HEADER ============ -->
   <header class="nav">
     <div class="nav__inner">
@@ -172,7 +184,17 @@
             </a>
             <a class="btn btn--ghost" href="#formules"><span data-i18n="hero.cta2">Voir les formules</span></a>
           </div>
-          <p class="hero__price"><span data-i18n="hero.from">Formules dès</span> <strong>60 € · 60 CHF</strong></p>
+          <p class="promise-line"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n-html="pr.line"><strong>Ma promesse :</strong> je ne pars pas tant que vous n'êtes pas satisfait.</span></p>
+          <p class="hero__price" data-offer-hide><span data-i18n="hero.from">Formules dès</span> <strong><span data-price="exterieur">60</span> € · CHF</strong></p>
+          <!-- Encadré d'offre : affiché tant que l'offre est active -->
+          <a class="hero-offer" href="#formules" data-offer hidden>
+            <span class="hero-offer__head"><span class="hero-offer__tag" data-i18n="o.barTag">Offre de lancement</span><span class="hero-offer__count" data-offer-count></span></span>
+            <span class="hero-offer__list">
+              <span class="hero-offer__item"><span data-i18n="f.int.tag">Intérieur</span><strong><span data-price="interieur">140</span> €</strong></span>
+              <span class="hero-offer__item"><span data-i18n="f.ext.tag">Extérieur</span><strong><span data-price="exterieur">60</span> €</strong></span>
+              <span class="hero-offer__item"><span data-i18n="o.full">Complète</span><strong><span data-price="complete">180</span> €</strong></span>
+            </span>
+          </a>
         </div>
       </div>
 
@@ -194,6 +216,18 @@
           <span><strong data-i18n="trust.4t">France & Suisse</strong><span data-i18n="trust.4d">Pays de Gex · Léman</span></span>
         </li>
       </ul>
+
+      <!-- Promesse de satisfaction -->
+      <div class="container">
+        <div class="promise reveal">
+          <span class="promise__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div class="promise__body">
+            <p class="promise__eyebrow" data-i18n="pr.eyebrow">Ma promesse</p>
+            <p class="promise__text" data-i18n="pr.text">« Je ne pars pas tant que vous n'êtes pas satisfait. »</p>
+            <p class="promise__sub" data-i18n="pr.sub">À la fin, on fait le tour du véhicule ensemble. Un détail ne vous convient pas ? Je le reprends sur place.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ FORMULES ============ -->
@@ -203,6 +237,7 @@
           <p class="eyebrow" data-i18n="f.eyebrow">Les formules</p>
           <h2 id="formules-title" class="h2" data-i18n-html="f.title">Trois formules,<br><em>un même niveau d'exigence.</em></h2>
           <p class="section__lead" data-i18n="f.lead">Des prix clairs, identiques en euros et en francs suisses. Le tarif final dépend de la taille et de l'état du véhicule, et il est toujours confirmé avant l'intervention.</p>
+          <p class="offer-note" data-offer hidden><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n-html="o.note"><strong>Offre de lancement jusqu'au 3 janvier inclus</strong> : −20 € sur l'Intérieur, −10 € sur l'Extérieur, −30 € sur la Complète. Pour toute réservation envoyée avant la fin de l'offre.</span></p>
         </header>
 
         <div class="plans">
@@ -219,7 +254,7 @@
             <div class="plan__body">
               <h3 id="plan-int" class="plan__title" data-i18n="f.int.name">Formule Intérieur</h3>
               <p class="plan__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="f.int.time">3 à 5 heures</span></p>
-              <p class="plan__price"><span class="plan__from" data-i18n="f.from">Dès</span><span class="plan__amount">140</span><span class="plan__cur">€ · CHF</span></p>
+              <p class="plan__price"><span class="plan__from" data-i18n="f.from">Dès</span><span class="plan__amount" data-price="interieur">140</span><span class="plan__cur">€ · CHF</span></p>
               <ul class="checklist" role="list">
                 <li data-i18n="f.int.1">Aspiration complète</li>
                 <li data-i18n="f.int.2">Sièges et tapis nettoyés selon la matière (tissu, cuir, alcantara)</li>
@@ -246,9 +281,7 @@
             <div class="plan__body">
               <h3 id="plan-full" class="plan__title" data-i18n="f.full.name">Formule Complète</h3>
               <p class="plan__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="f.full.time">4 à 7 heures</span></p>
-              <p class="plan__price"><span class="plan__from" data-i18n="f.from">Dès</span><span class="plan__amount">180</span><span class="plan__cur">€ · CHF</span></p>
-              <p class="plan__save" data-i18n="f.full.save">Économisez 20 €</p>
-              <ul class="checklist" role="list">
+              <p class="plan__price"><span class="plan__from" data-i18n="f.from">Dès</span><span class="plan__amount" data-price="complete">180</span><span class="plan__cur">€ · CHF</span></p>              <ul class="checklist" role="list">
                 <li data-i18n-html="f.full.1"><strong>Toute la formule Intérieur</strong> : aspiration, sièges, plastiques, vitres, joints et seuils, protection UV</li>
                 <li data-i18n-html="f.full.2"><strong>Toute la formule Extérieur</strong> : carrosserie, vitres, jantes, finition haute brillance</li>
                 <li data-i18n="f.full.3">Un véhicule impeccable, dedans comme dehors, en une seule visite</li>
@@ -271,7 +304,7 @@
             <div class="plan__body">
               <h3 id="plan-ext" class="plan__title" data-i18n="f.ext.name">Formule Extérieur</h3>
               <p class="plan__meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="f.ext.time">1 à 2 heures</span></p>
-              <p class="plan__price"><span class="plan__from" data-i18n="f.from">Dès</span><span class="plan__amount">60</span><span class="plan__cur">€ · CHF</span></p>
+              <p class="plan__price"><span class="plan__from" data-i18n="f.from">Dès</span><span class="plan__amount" data-price="exterieur">60</span><span class="plan__cur">€ · CHF</span></p>
               <ul class="checklist" role="list">
                 <li data-i18n="f.ext.1">Nettoyage complet de la carrosserie</li>
                 <li data-i18n="f.ext.2">Vitres et rétroviseurs</li>
@@ -607,7 +640,9 @@
           <p class="eyebrow eyebrow--light" data-i18n="b.eyebrow">Réservation</p>
           <h2 id="book-title" class="h2" data-i18n-html="b.title">Prêt à retrouver<br><em>une voiture impeccable ?</em></h2>
           <p class="section__lead" data-i18n="b.lead">Remplissez ces quelques champs : votre demande s'ouvre dans WhatsApp, prête à être envoyée. Rien n'est envoyé sans votre validation.</p>
+          <p class="offer-note offer-note--dark" data-offer hidden><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n-html="o.book"><strong>Offre de lancement</strong> : prix réduits pour toute demande envoyée jusqu'au 3 janvier inclus.</span></p>
           <ul class="book__facts" role="list">
+            <li class="book__promise"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="b.f0">Je ne pars pas tant que vous n'êtes pas satisfait</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="b.f1">7j/7 — dimanche : formule extérieur uniquement</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="b.f2">Pays de Gex & bassin lémanique</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="https://wa.me/33666168939" target="_blank" rel="noopener">+33 6 66 16 89 39</a></li>
@@ -619,15 +654,15 @@
             <legend class="form__label"><span data-i18n="b.plan">Formule</span> <span class="req" aria-hidden="true">*</span></legend>
             <label class="radio-card">
               <input type="radio" name="plan" value="interieur" required>
-              <span class="radio-card__body"><span class="radio-card__name" data-i18n="f.int.name">Formule Intérieur</span><span class="radio-card__price"><span data-i18n="f.fromLower">dès</span>&nbsp;140 € · CHF</span></span>
+              <span class="radio-card__body"><span class="radio-card__name" data-i18n="f.int.name">Formule Intérieur</span><span class="radio-card__price"><span data-i18n="f.fromLower">dès</span>&nbsp;<span data-price="interieur">140</span> € · CHF</span></span>
             </label>
             <label class="radio-card">
               <input type="radio" name="plan" value="exterieur">
-              <span class="radio-card__body"><span class="radio-card__name" data-i18n="f.ext.name">Formule Extérieur</span><span class="radio-card__price"><span data-i18n="f.fromLower">dès</span>&nbsp;60 € · CHF</span></span>
+              <span class="radio-card__body"><span class="radio-card__name" data-i18n="f.ext.name">Formule Extérieur</span><span class="radio-card__price"><span data-i18n="f.fromLower">dès</span>&nbsp;<span data-price="exterieur">60</span> € · CHF</span></span>
             </label>
             <label class="radio-card">
               <input type="radio" name="plan" value="complete">
-              <span class="radio-card__body"><span class="radio-card__name" data-i18n="f.full.name">Formule Complète</span><span class="radio-card__price"><span data-i18n="f.fromLower">dès</span>&nbsp;180 € · CHF</span></span>
+              <span class="radio-card__body"><span class="radio-card__name" data-i18n="f.full.name">Formule Complète</span><span class="radio-card__price"><span data-i18n="f.fromLower">dès</span>&nbsp;<span data-price="complete">180</span> € · CHF</span></span>
             </label>
             <p class="form__error" id="err-plan" role="alert" hidden data-i18n="b.errPlan">Choisissez une formule.</p>
           </fieldset>
@@ -743,7 +778,7 @@
         <h2 id="proto-int-title" class="modal__title" data-i18n="f.int.name">Formule Intérieur</h2>
         <p class="modal__meta">
           <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="f.int.time">3 à 5 heures</span></span>
-          <span><span data-i18n="f.fromLower">dès</span>&nbsp;140 € · CHF</span>
+          <span><span data-i18n="f.fromLower">dès</span>&nbsp;<span data-price="interieur">140</span> € · CHF</span>
         </p>
         <p class="modal__lead" data-i18n="proto.int.lead">Un habitacle nettoyé en profondeur, matière par matière, jusque dans les moindres recoins.</p>
 
@@ -806,7 +841,7 @@
         <h2 id="proto-full-title" class="modal__title" data-i18n="f.full.name">Formule Complète</h2>
         <p class="modal__meta">
           <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="f.full.time">4 à 7 heures</span></span>
-          <span><span data-i18n="f.fromLower">dès</span>&nbsp;180 € · CHF</span>
+          <span><span data-i18n="f.fromLower">dès</span>&nbsp;<span data-price="complete">180</span> € · CHF</span>
         </p>
         <p class="modal__lead" data-i18n="proto.full.lead">Les deux protocoles réunis en une seule visite : votre voiture impeccable, dedans comme dehors.</p>
 
@@ -840,7 +875,7 @@
         <h2 id="proto-ext-title" class="modal__title" data-i18n="f.ext.name">Formule Extérieur</h2>
         <p class="modal__meta">
           <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="f.ext.time">1 à 2 heures</span></span>
-          <span><span data-i18n="f.fromLower">dès</span>&nbsp;60 € · CHF</span>
+          <span><span data-i18n="f.fromLower">dès</span>&nbsp;<span data-price="exterieur">60</span> € · CHF</span>
         </p>
         <p class="modal__lead" data-i18n="proto.ext.lead">Une méthode pensée pour préserver votre peinture, du premier geste à la finition.</p>
 

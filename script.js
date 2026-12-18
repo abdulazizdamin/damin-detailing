@@ -82,6 +82,16 @@
     'z.note': 'Your town isn’t listed? <a href="#reserver">Message me</a> and I’ll confirm whether I can come.',
     'z.mapTitle': 'Service area map: Pays de Gex and Lake Geneva region',
     'z.legend': 'Towns served',
+    'o.barTag': 'Launch offer', 'o.barCta': 'Book now', 'o.full': 'Complete',
+    'o.barLong': 'Up to <strong>€30 off</strong> every package, until 3 January',
+    'o.barShort': 'Up to <strong>€30 off</strong> · until 3/01',
+    'pr.line': '<strong>My promise:</strong> I don’t leave until you’re satisfied.',
+    'pr.eyebrow': 'My promise',
+    'pr.text': '“I don’t leave until you’re satisfied.”',
+    'pr.sub': 'At the end, we walk around the car together. Something isn’t right? I fix it on the spot.',
+    'b.f0': 'I don’t leave until you’re satisfied',
+    'o.note': '<strong>Launch offer until 3 January inclusive</strong>: €20 off the Interior, €10 off the Exterior, €30 off the Complete package. For any booking request sent before the offer ends.',
+    'o.book': '<strong>Launch offer</strong>: reduced prices for any request sent until 3 January inclusive.',
     'r.eyebrow': 'Customer reviews',
     'r.title': 'Your feedback,<br><em>my best showcase.</em>',
     'r.stars5': '5 out of 5 stars', 'r.google': 'Google review', 'r.oct2026': 'October 2026',
@@ -200,10 +210,54 @@
     }
   };
 
-  const PLAN_NAMES = {
-    fr: { interieur: 'Formule Intérieur (dès 140 € / CHF)', exterieur: 'Formule Extérieur (dès 60 € / CHF)', complete: 'Formule Complète (dès 180 € / CHF)' },
-    en: { interieur: 'Interior Package (from €140 / CHF 140)', exterieur: 'Exterior Package (from €60 / CHF 60)', complete: 'Complete Package (from €180 / CHF 180)' }
+  /* ========= OFFRE LIMITÉE =========
+     Active jusqu'à `end` (heure de Paris), puis le site repasse tout seul aux prix normaux.
+     Pour une nouvelle offre : changer `end` et `price`, et les textes o.* (FR dans index.html, EN ci-dessus). */
+  const PRICE = { interieur: 140, exterieur: 60, complete: 180 };
+  const OFFER = {
+    end: '2027-01-04T00:00:00+01:00',          // = fin du 3 janvier 2027 inclus
+    price: { interieur: 120, exterieur: 50, complete: 150 }
   };
+  const offerOn = Date.now() < Date.parse(OFFER.end);
+  const priceOf = plan => (offerOn ? OFFER.price[plan] : PRICE[plan]);
+
+  const PLAN_LABEL = {
+    fr: { interieur: 'Formule Intérieur', exterieur: 'Formule Extérieur', complete: 'Formule Complète' },
+    en: { interieur: 'Interior Package', exterieur: 'Exterior Package', complete: 'Complete Package' }
+  };
+  function planName(l, plan) {
+    const name = PLAN_LABEL[l][plan], p = priceOf(plan);
+    if (l === 'en') {
+      return offerOn ? `${name} (launch offer: from €${p} / CHF ${p} instead of ${PRICE[plan]})` : `${name} (from €${p} / CHF ${p})`;
+    }
+    return offerOn ? `${name} (offre de lancement : dès ${p} € / CHF au lieu de ${PRICE[plan]})` : `${name} (dès ${p} € / CHF)`;
+  }
+
+  // « Plus que 12 jours » / « Dernier jour ! », recalculé à chaque changement de langue
+  function renderOfferCount() {
+    if (!offerOn) return;
+    const days = Math.ceil((Date.parse(OFFER.end) - Date.now()) / 864e5);
+    const txt = lang === 'en'
+      ? (days <= 1 ? 'Last day!' : `${days} days left`)
+      : (days <= 1 ? 'Dernier jour !' : `Plus que ${days} jours`);
+    $$('[data-offer-count]').forEach(el => { el.textContent = txt; });
+  }
+
+  function initOffer() {
+    if (!offerOn) return;
+    document.documentElement.classList.add('offer-on');
+    $$('[data-offer]').forEach(el => { el.hidden = false; });
+    $$('[data-offer-hide]').forEach(el => { el.hidden = true; });
+    $$('[data-price]').forEach(el => {
+      const plan = el.dataset.price;
+      if (!(plan in OFFER.price)) return;
+      el.textContent = OFFER.price[plan];
+      const old = document.createElement('s');
+      old.className = 'price-old';
+      old.textContent = PRICE[plan];
+      el.before(old);
+    });
+  }
 
   const WA_TEXT = {
     fr: {
@@ -267,6 +321,7 @@
     if (desc) desc.setAttribute('content', META[lang].desc);
     $$('.lang__btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     updateWaLinks();
+    renderOfferCount();
     try { localStorage.setItem('damin-lang', lang); } catch (e) { /* stockage indisponible */ }
   }
 
@@ -444,7 +499,7 @@
         dateTxt = new Date(y, m - 1, d).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
       }
       const details = [
-        line(t.plan, PLAN_NAMES[lang][selectedPlan()]),
+        line(t.plan, planName(lang, selectedPlan())),
         line(t.city, v('city')),
         line(t.shelter, t.answers[choiceValue('shelter')]),
         line(t.power, t.answers[choiceValue('power')]),
@@ -493,8 +548,7 @@
       window.open(waUrl(buildMessage()), '_blank', 'noopener');
 
       // Conversion principale pour Google Ads : demande de réservation envoyée vers WhatsApp
-      const PLAN_PRICE = { interieur: 140, exterieur: 60, complete: 180 };
-      track('whatsapp_booking', { formule: plan, value: PLAN_PRICE[plan] || 0, currency: 'EUR' });
+      track('whatsapp_booking', { formule: plan, value: priceOf(plan) || 0, currency: 'EUR', offre: offerOn });
 
       // Rappel de la dernière étape : envoyer des photos
       form.hidden = true;
@@ -787,6 +841,7 @@
 
   /* ---------------- Init ---------------- */
   buildProtocolIncludes();
+  initOffer();
   snapshotFrench();
   $$('.lang__btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
   applyLang(initialLang());
