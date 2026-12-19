@@ -313,6 +313,28 @@ button { cursor: pointer; }
 .hero-offer__item strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.1; color: var(--cream); white-space: nowrap; }
 .hero-offer__item .price-old { font-family: var(--font-body); font-size: .8125rem; color: var(--on-dark-muted); font-variant-numeric: lining-nums; }
 
+/* Note Google (hero + réservation) */
+.g-rating {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 22px;
+  padding: 8px 14px 8px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm); color: var(--ink); text-decoration: none; font-size: .875rem;
+  transition: border-color .2s, transform .2s;
+}
+.g-rating:hover { border-color: var(--gold); transform: translateY(-1px); }
+.g-rating__g {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; border: 1px solid var(--line); font-weight: 700; font-size: .875rem;
+  color: #4285F4;
+}
+.g-rating__stars { display: inline-flex; gap: 1px; color: #F5B301; }
+.g-rating__stars .icon { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+.g-rating__text strong { font-weight: 700; }
+.g-rating__link { font-weight: 600; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+.g-rating + .promise-line { margin-top: 12px; }
+.book__facts .book__rating .icon { color: #F5B301; fill: currentColor; stroke: none; }
+.book__facts .book__rating a { color: var(--on-dark); text-decoration: none; }
+.book__facts .book__rating a:hover span:last-child { text-decoration: underline; }
+
 /* Promesse de satisfaction */
 .promise-line {
   display: flex; align-items: center; gap: 10px; margin-top: 22px; max-width: 460px;
@@ -663,6 +685,9 @@ button { cursor: pointer; }
 .zone__map {
   position: relative; aspect-ratio: 1 / 1; border-radius: var(--radius-lg); overflow: hidden;
   border: 1px solid var(--line); box-shadow: var(--shadow-md); background: var(--cream-2);
+  /* Contexte d'empilement propre : la légende et les calques Leaflet (z-index 400 à 1000)
+     restent sous le menu et le bandeau d'offre quand on fait défiler la page */
+  isolation: isolate; z-index: 0;
 }
 .zone__canvas { position: absolute; inset: 0; z-index: 0; background: var(--cream-2); font-family: var(--font-body); }
 .zone__canvas.is-error::after {
@@ -1059,6 +1084,11 @@ html.modal-open { overflow: hidden; }
   .hero-offer__item { padding: 6px 8px; font-size: .6875rem; }
   .hero-offer__item strong { font-size: 1.3rem; }
   .promise-line { margin-top: 14px; padding: 8px 12px; font-size: .875rem; }
+  .g-rating { margin-top: 14px; gap: 6px; padding: 6px 12px 6px 6px; font-size: .75rem; flex-wrap: nowrap; white-space: nowrap; }
+  .g-rating__g { width: 22px; height: 22px; font-size: .75rem; }
+  .g-rating__stars .icon { width: 12px; height: 12px; }
+  .hero-offer__tag { padding: 3px 8px; font-size: .5625rem; letter-spacing: .08em; white-space: nowrap; }
+  .hero-offer__count { font-size: .75rem; white-space: nowrap; }
   .promise { flex-direction: column; text-align: center; gap: 12px; margin-top: 18px; padding: 22px 18px; }
   .promise__icon { width: 52px; height: 52px; }
   .promise__icon .icon { width: 26px; height: 26px; }

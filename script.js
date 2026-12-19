@@ -83,14 +83,15 @@
     'z.mapTitle': 'Service area map: Pays de Gex and Lake Geneva region',
     'z.legend': 'Towns served',
     'o.barTag': 'Launch offer', 'o.barCta': 'Book now', 'o.full': 'Complete',
-    'o.barLong': 'Up to <strong>€30 off</strong> every package, until 3 January',
-    'o.barShort': 'Up to <strong>€30 off</strong> · until 3/01',
+    'o.barLong': 'Up to <strong>€40 off</strong> every package, until 3 January',
+    'o.barShort': 'Up to <strong>€40 off</strong> · until 3/01',
     'pr.line': '<strong>My promise:</strong> I don’t leave until you’re satisfied.',
     'pr.eyebrow': 'My promise',
     'pr.text': '“I don’t leave until you’re satisfied.”',
     'pr.sub': 'At the end, we walk around the car together. Something isn’t right? I fix it on the spot.',
     'b.f0': 'I don’t leave until you’re satisfied',
-    'o.note': '<strong>Launch offer until 3 January inclusive</strong>: €20 off the Interior, €10 off the Exterior, €30 off the Complete package. For any booking request sent before the offer ends.',
+    'g.on': 'on Google', 'g.count': '2 reviews', 'g.see': 'See reviews',
+    'o.note': '<strong>Launch offer until 3 January inclusive</strong>: €30 off the Interior, €20 off the Exterior, €40 off the Complete package. For any booking request sent before the offer ends.',
     'o.book': '<strong>Launch offer</strong>: reduced prices for any request sent until 3 January inclusive.',
     'r.eyebrow': 'Customer reviews',
     'r.title': 'Your feedback,<br><em>my best showcase.</em>',
@@ -216,7 +217,7 @@
   const PRICE = { interieur: 140, exterieur: 60, complete: 180 };
   const OFFER = {
     end: '2027-01-04T00:00:00+01:00',          // = fin du 3 janvier 2027 inclus
-    price: { interieur: 120, exterieur: 50, complete: 150 }
+    price: { interieur: 110, exterieur: 40, complete: 140 }
   };
   const offerOn = Date.now() < Date.parse(OFFER.end);
   const priceOf = plan => (offerOn ? OFFER.price[plan] : PRICE[plan]);
