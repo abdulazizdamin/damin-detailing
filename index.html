@@ -176,7 +176,7 @@
         <div class="hero__content">
           <p class="pill"><span class="pill__dot" aria-hidden="true"></span><span data-i18n="hero.badge">Disponible 7j/7 · À domicile</span></p>
           <h1 id="hero-title" class="display" data-i18n-html="hero.title">Le soin du détail,<br><em>chez vous.</em></h1>
-          <p class="hero__lead" data-i18n="hero.lead">Detailing automobile à domicile dans le Pays de Gex et le bassin lémanique. Intérieur, extérieur ou les deux : votre voiture retrouve son éclat, sans que vous ayez à vous déplacer.</p>
+          <p class="hero__lead" data-i18n="hero.lead">Intérieur, extérieur ou les deux. Je viens chez vous, dans le Pays de Gex et autour du Léman.</p>
           <div class="hero__ctas">
             <a class="btn btn--primary" href="#reserver">
               <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
@@ -185,13 +185,14 @@
             <a class="btn btn--ghost" href="#formules"><span data-i18n="hero.cta2">Voir les formules</span></a>
           </div>
           <!-- Note Google : mettre à jour le nombre d'avis ci-dessous (FR) et 'g.count' dans script.js (EN) -->
-          <a class="g-rating" href="https://g.page/r/CQiye6L499v0EBM" target="_blank" rel="noopener">
-            <span class="g-rating__g" aria-hidden="true">G</span>
-            <span class="g-rating__stars" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
-            <span class="g-rating__text"><strong>5,0</strong> <span data-i18n="g.on">sur Google</span> · <span data-i18n="g.count">2 avis</span></span>
-            <span class="g-rating__link" data-i18n="g.see">Voir les avis</span>
-          </a>
-          <p class="promise-line"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n-html="pr.line"><strong>Ma promesse :</strong> je ne pars pas tant que vous n'êtes pas satisfait.</span></p>
+          <!-- Preuves : note Google + promesse, sur une seule ligne discrète -->
+          <div class="hero__proof">
+            <a class="proof proof--rating" href="https://g.page/r/CQiye6L499v0EBM" target="_blank" rel="noopener">
+              <span class="g-rating__stars" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+              <span><strong>5,0</strong> <span data-i18n="g.on">sur Google</span> · <span class="proof__link" data-i18n="g.count">2 avis</span></span>
+            </a>
+            <p class="proof proof--promise"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="b.f0">Je ne pars pas tant que vous n'êtes pas satisfait</span></p>
+          </div>
           <p class="hero__price" data-offer-hide><span data-i18n="hero.from">Formules dès</span> <strong><span data-price="exterieur">60</span> € · CHF</strong></p>
           <!-- Encadré d'offre : affiché tant que l'offre est active -->
           <a class="hero-offer" href="#formules" data-offer hidden>
@@ -243,7 +244,7 @@
         <header class="section__head reveal">
           <p class="eyebrow" data-i18n="f.eyebrow">Les formules</p>
           <h2 id="formules-title" class="h2" data-i18n-html="f.title">Trois formules,<br><em>un même niveau d'exigence.</em></h2>
-          <p class="section__lead" data-i18n="f.lead">Des prix clairs, identiques en euros et en francs suisses. Le tarif final dépend de la taille et de l'état du véhicule, et il est toujours confirmé avant l'intervention.</p>
+          <p class="section__lead" data-i18n="f.lead">Même prix en euros et en francs suisses. Le tarif final, selon la taille et l'état du véhicule, est confirmé avant de commencer.</p>
           <p class="offer-note" data-offer hidden><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n-html="o.note"><strong>Offre de lancement jusqu'au 3 janvier inclus</strong> : −30 € sur l'Intérieur, −20 € sur l'Extérieur, −40 € sur la Complète. Pour toute réservation envoyée avant la fin de l'offre.</span></p>
         </header>
 
@@ -346,6 +347,11 @@
             <span class="step__num">02</span>
             <h3 class="step__title" data-i18n="p.2t">Je viens chez vous</h3>
             <p data-i18n="p.2d">Directement à votre domicile, avec tout le matériel et des produits adaptés à chaque matière.</p>
+            <p class="products"><span class="products__label" data-i18n="f.products">Produits professionnels</span><span class="products__list">
+              <img src="assets/img/brands/koch-chemie-navy.svg" width="286" height="58" alt="Koch-Chemie" loading="lazy">
+              <img src="assets/img/brands/optimum-navy.png" width="150" height="56" alt="Optimum Polymer Technologies" loading="lazy">
+              <img src="assets/img/brands/ps-navy.png" width="361" height="147" alt="P&amp;S Detail Products" loading="lazy">
+            </span></p>
           </li>
           <li class="step reveal">
             <span class="step__num">03</span>
@@ -371,7 +377,7 @@
         <header class="section__head reveal">
           <p class="eyebrow eyebrow--light" data-i18n="ba.eyebrow">Avant / Après</p>
           <h2 id="ba-title" class="h2" data-i18n-html="ba.title">La différence,<br><em>en un glissement.</em></h2>
-          <p class="section__lead" data-i18n="ba.lead">Faites glisser le curseur pour comparer. Des résultats réels, sur des véhicules de clients.</p>
+          <p class="section__lead" data-i18n="ba.lead">Faites glisser pour comparer. De vrais véhicules de clients.</p>
         </header>
 
         <!--
@@ -646,7 +652,7 @@
         <div class="book__intro reveal">
           <p class="eyebrow eyebrow--light" data-i18n="b.eyebrow">Réservation</p>
           <h2 id="book-title" class="h2" data-i18n-html="b.title">Prêt à retrouver<br><em>une voiture impeccable ?</em></h2>
-          <p class="section__lead" data-i18n="b.lead">Remplissez ces quelques champs : votre demande s'ouvre dans WhatsApp, prête à être envoyée. Rien n'est envoyé sans votre validation.</p>
+          <p class="section__lead" data-i18n="b.lead">Quelques champs, et votre demande s'ouvre dans WhatsApp. Rien n'est envoyé sans votre accord.</p>
           <p class="offer-note offer-note--dark" data-offer hidden><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n-html="o.book"><strong>Offre de lancement</strong> : prix réduits pour toute demande envoyée jusqu'au 3 janvier inclus.</span></p>
           <ul class="book__facts" role="list">
             <li class="book__rating"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><a href="https://g.page/r/CQiye6L499v0EBM" target="_blank" rel="noopener"><strong>5,0 ★</strong> <span data-i18n="g.on">sur Google</span> · <span data-i18n="g.see">Voir les avis</span></a></li>
@@ -942,6 +948,10 @@
           <span class="brand__text"><span class="brand__name">DAMIN</span><span class="brand__sub">DETAILING</span></span>
         </a>
         <p data-i18n="ft.tag">Detailing automobile à domicile dans le Pays de Gex et le bassin lémanique.</p>
+        <a class="footer__rating" href="https://g.page/r/CQiye6L499v0EBM" target="_blank" rel="noopener">
+          <span class="g-rating__stars" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+          <span><strong>5,0</strong> <span data-i18n="g.on">sur Google</span> · <span data-i18n="g.count">2 avis</span></span>
+        </a>
       </div>
       <nav aria-label="Liens du pied de page" data-i18n-aria="ft.navAria">
         <h2 class="footer__h" data-i18n="ft.nav">Navigation</h2>
@@ -959,12 +969,11 @@
           <li><a href="https://wa.me/33666168939" target="_blank" rel="noopener">WhatsApp · +33 6 66 16 89 39</a></li>
           <li><a href="mailto:damindetailing@gmail.com">damindetailing@gmail.com</a></li>
           <li data-i18n="ft.hours">Tous les jours · dimanche : formule extérieur uniquement</li>
-          <li>damindetailing.com</li>
         </ul>
       </div>
     </div>
     <div class="container footer__bottom">
-      <p>© <span id="year">2026</span> Damin Detailing <span aria-hidden="true">·</span> <button type="button" class="footer__legal" data-proto="legal" aria-haspopup="dialog" data-i18n="legal.link">Mentions légales</button> <span aria-hidden="true">·</span> <button type="button" class="footer__legal" id="cookie-manage" data-i18n="ck.manage">Gérer les cookies</button></p>
+      <p>© <span id="year">2026</span> Damin Detailing <span aria-hidden="true">·</span> <span data-i18n="ft.ei">Entreprise individuelle</span> · SIRET 923 142 418 00014 <span aria-hidden="true">·</span> <button type="button" class="footer__legal" data-proto="legal" aria-haspopup="dialog" data-i18n="legal.link">Mentions légales</button> <span aria-hidden="true">·</span> <button type="button" class="footer__legal" id="cookie-manage" data-i18n="ck.manage">Gérer les cookies</button></p>
       <a href="#top" data-i18n="ft.top">Retour en haut ↑</a>
     </div>
   </footer>
@@ -1024,6 +1033,12 @@
   </dialog>
 
   <!-- Bouton WhatsApp flottant -->
+  <!-- Barre de réservation fixe (mobile uniquement) -->
+  <a class="mbar" href="#reserver">
+    <span class="mbar__price"><span data-i18n="hero.from">Formules dès</span> <strong><span data-price="exterieur">60</span> €</strong></span>
+    <span class="mbar__cta"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-i18n="nav.book">Réserver</span></span>
+  </a>
+
   <a class="wa-float" href="https://wa.me/33666168939" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp" data-i18n-aria="wa.aria" data-wa="hello">
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>

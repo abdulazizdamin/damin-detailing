@@ -18,7 +18,9 @@
     'nav.area': 'Area', 'nav.faq': 'FAQ', 'nav.book': 'Book now', 'nav.open': 'Open menu',
     'hero.badge': 'Available 7 days a week · At your door',
     'hero.title': 'Meticulous care,<br><em>at your door.</em>',
-    'hero.lead': 'Mobile car detailing across the Pays de Gex and the Lake Geneva region. Interior, exterior or both: your car gets its shine back, without you having to go anywhere.',
+    'hero.lead': 'Interior, exterior or both. I come to you, across the Pays de Gex and around Lake Geneva.',
+    'f.products': 'Professional products',
+    'ft.ei': 'Sole proprietorship',
     'hero.cta': 'Book on WhatsApp', 'hero.cta2': 'See packages', 'hero.from': 'Packages from',
     'hero.alt': 'Freshly detailed midnight-blue saloon with a glossy finish under soft light',
     'trust.1t': 'I come to you', 'trust.1d': 'Right at your home',
@@ -27,7 +29,7 @@
     'trust.4t': 'France & Switzerland', 'trust.4d': 'Pays de Gex · Lake Geneva',
     'f.eyebrow': 'Packages',
     'f.title': 'Three packages,<br><em>one standard of care.</em>',
-    'f.lead': 'Clear pricing, identical in euros and Swiss francs. The final price depends on the size and condition of the vehicle and is always confirmed before the appointment.',
+    'f.lead': 'Same price in euros and Swiss francs. The final price, based on the vehicle’s size and condition, is confirmed before I start.',
     'f.from': 'From', 'f.fromLower': 'from', 'f.choose': 'Choose this package',
     'f.int.tag': 'Interior', 'f.int.name': 'Interior Package', 'f.int.time': '3 to 5 hours',
     'f.int.alt': 'Spotless quilted black leather cabin seen through the open driver door',
@@ -59,7 +61,7 @@
     'p.prep3': '<strong>On Sundays</strong>: exterior package only (noise restrictions)',
     'ba.eyebrow': 'Before / After',
     'ba.title': 'The difference,<br><em>in one swipe.</em>',
-    'ba.lead': 'Drag the slider to compare. Real results on real customers’ cars.',
+    'ba.lead': 'Drag to compare. Real customers’ cars.',
     'ba.before': 'Before', 'ba.after': 'After',
     'ba.cabin': 'Cabin', 'ba.frunk': 'Front boot',
     'ba.aria1': 'Compare before and after: cabin', 'ba.aria2': 'Compare before and after: front boot',
@@ -117,7 +119,7 @@
     'q.7a': 'Fill in the form below: it automatically prepares your WhatsApp message. Send it with one or two photos of your car, and I’ll reply with the final price and a time slot.',
     'b.eyebrow': 'Booking',
     'b.title': 'Ready for a<br><em>spotless car?</em>',
-    'b.lead': 'Fill in a few fields: your request opens in WhatsApp, ready to send. Nothing is sent without your approval.',
+    'b.lead': 'A few fields, and your request opens in WhatsApp. Nothing is sent without your approval.',
     'b.f1': '7 days a week — Sunday: exterior package only', 'b.f2': 'Pays de Gex & Lake Geneva region',
     'b.plan': 'Package', 'b.errPlan': 'Please choose a package.',
     'b.name': 'Your first name', 'b.car': 'Vehicle (make, model)', 'b.carPh': 'e.g. Peugeot 3008',
@@ -604,11 +606,16 @@
   /* ---------------- Bouton WhatsApp flottant ---------------- */
   function initFloat() {
     const btn = $('.wa-float');
+    const bar = $('.mbar');
     const book = $('#reserver');
     const hero = $('.hero');
     if (!btn || !('IntersectionObserver' in window)) return;
     const state = { hero: true, book: false };
-    const update = () => btn.classList.toggle('is-hidden', state.hero || state.book);
+    const update = () => {
+      btn.classList.toggle('is-hidden', state.hero || state.book);
+      // Barre mobile : visible partout sauf quand le formulaire de réservation est à l'écran
+      if (bar) bar.classList.toggle('is-hidden', state.book);
+    };
     new IntersectionObserver(([e]) => { state.hero = e.isIntersecting; update(); }, { threshold: .35 }).observe(hero);
     new IntersectionObserver(([e]) => { state.book = e.isIntersecting; update(); }, { threshold: .15 }).observe(book);
   }
