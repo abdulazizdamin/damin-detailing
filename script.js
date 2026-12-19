@@ -550,6 +550,14 @@
 
       // Conversion principale pour Google Ads : demande de réservation envoyée vers WhatsApp
       track('whatsapp_booking', { formule: plan, value: priceOf(plan) || 0, currency: 'EUR', offre: offerOn });
+      // Conversion Google Ads « Réservation WhatsApp » (extrait d'événement fourni par Google Ads)
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-18639190466/JWBaCOivldAdEMLz7bdF',
+          value: priceOf(plan) || 0,
+          currency: 'EUR'
+        });
+      }
 
       // Rappel de la dernière étape : envoyer des photos
       form.hidden = true;
@@ -620,7 +628,10 @@
   // Événement envoyé à Google Tag Manager (ignoré tant que l'utilisateur n'a pas accepté)
   function track(event, data = {}) {
     window.dataLayer = window.dataLayer || [];
+    // Format Google Tag Manager (déclencheur « Événement personnalisé »)
     window.dataLayer.push({ event, ...data });
+    // Format balise Google (conversion Google Ads « basée sur un événement »)
+    if (typeof window.gtag === 'function') window.gtag('event', event, data);
   }
 
   function initConsent() {
