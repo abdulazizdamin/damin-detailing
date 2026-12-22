@@ -16,9 +16,9 @@
     skip: 'Skip to content',
     'nav.formulas': 'Packages', 'nav.process': 'How it works', 'nav.results': 'Before / After',
     'nav.area': 'Area', 'nav.faq': 'FAQ', 'nav.book': 'Book now', 'nav.open': 'Open menu',
-    'hero.badge': 'Available 7 days a week · At your door',
+    'hero.badge': 'Premium detailing · At your door',
     'hero.title': 'Meticulous care,<br><em>at your door.</em>',
-    'hero.lead': 'Interior, exterior or both. I come to you, across the Pays de Gex and around Lake Geneva.',
+    'hero.lead': 'Leather, Alcantara, paintwork: every surface treated with the right products, at your home, across the Pays de Gex and around Lake Geneva. You don\u2019t lift a finger.',
     'f.products': 'Professional products',
     'ft.ei': 'Sole proprietorship',
     'hero.cta': 'Book on WhatsApp', 'hero.cta2': 'See packages', 'hero.from': 'Packages from',
@@ -218,7 +218,7 @@
      Pour une nouvelle offre : changer `end` et `price`, et les textes o.* (FR dans index.html, EN ci-dessus). */
   const PRICE = { interieur: 140, exterieur: 60, complete: 180 };
   const OFFER = {
-    end: '2027-01-04T00:00:00+01:00',          // = fin du 3 janvier 2027 inclus
+    end: '2026-12-22T00:00:00+01:00',          // offre arrêtée le 22/12/2026 (date passée = offre désactivée)
     price: { interieur: 110, exterieur: 40, complete: 140 }
   };
   const offerOn = Date.now() < Date.parse(OFFER.end);
@@ -329,6 +329,11 @@
   }
 
   function initialLang() {
+    // ?lang=fr / ?lang=en dans l'URL (ex. pubs Google Ads) : prioritaire sur tout le reste
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'fr' || q === 'en') return q;
+    } catch (e) { /* ignore */ }
     try {
       const saved = localStorage.getItem('damin-lang');
       if (saved === 'fr' || saved === 'en') return saved;
